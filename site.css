@@ -67,7 +67,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .facts small { font-size: 12px; }
 
 .showcase { margin-top: clamp(66px, 7vw, 96px); }
-.catalog, .download, .large-files { margin-top: var(--section-gap); }
+.catalog, .download, .large-files, .workflow { margin-top: var(--section-gap); }
 .showcase-heading { margin-bottom: clamp(19px, 2.5vw, 24px); }
 .showcase-rail {
   position: relative; display: grid; grid-auto-flow: column;
@@ -134,6 +134,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 }
 .tool-stories .story-wide { grid-column: span 2; grid-template: auto / minmax(0, 1fr) minmax(0, 1.8fr); align-items: center; }
 .story-wide > div { padding-bottom: 24px; }
+.story-wide .story-shot { align-self: end; }
 .tool-directory { margin-top: 20px; font-size: 14px; }
 .tool-directory summary { width: fit-content; padding: 10px 0; cursor: pointer; font-weight: 620; }
 .tool-group { padding: 15px 0; border-top: 1px solid var(--line); }
@@ -161,6 +162,13 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 #viewer-position { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
 
 .download { padding: clamp(36px, 6vw, 70px) 16px; border-radius: var(--radius); background: #eeeff1; text-align: center; }
+.workflow > p, .workflow-notes p { color: var(--muted); margin-top: 8px; }
+.workflow-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: clamp(24px, 5vw, 62px); margin-top: 27px; }
+.workflow-notes { display: grid; gap: clamp(24px, 4vw, 40px); }
+.workflow-shot { margin: 0; padding: clamp(14px, 4vw, 40px); border-radius: var(--radius); background: linear-gradient(135deg, #e1e6f0, #ede9ef); }
+.workflow-shot a { display: block; border-radius: var(--window-radius); overflow: hidden; box-shadow: var(--window-shadow); cursor: zoom-in; }
+.workflow-shot img { width: 100%; }
+@media (max-width: 620px) { .workflow-layout { grid-template-columns: 1fr; } }
 .download img { margin: 0 auto 14px; }
 .download > p { color: var(--muted); margin: 9px auto 16px; }
 .download-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
