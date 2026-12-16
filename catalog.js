@@ -267,3 +267,36 @@ new IntersectionObserver(([entry]) => {
 syncRail();
 syncPlayButton();
 controls.hidden = false;
+
+const workflow = document.querySelector('.workflow-layout');
+const steps = [...workflow.querySelector('.workflow-notes').children];
+const settingsLink = workflow.querySelector('.workflow-shot a');
+const settingsImages = [...settingsLink.querySelectorAll('img')];
+let currentSettings = -1;
+let settingsFrame = 0;
+
+function syncSettings() {
+  settingsFrame = 0;
+  const readingLine = innerHeight * (innerWidth <= 620 ? .66 : .48);
+  let index = 0;
+  for (let i = 1; i < steps.length; i++) {
+    if (steps[i].getBoundingClientRect().top <= readingLine) index = i;
+  }
+  if (index === currentSettings) return;
+  currentSettings = index;
+  settingsImages.forEach((image, i) => {
+    image.classList.toggle('is-current', i === index);
+    image.setAttribute('aria-hidden', i !== index);
+  });
+  settingsLink.href = settingsImages[index].src;
+}
+
+function scheduleSettings() {
+  if (!settingsFrame) settingsFrame = requestAnimationFrame(syncSettings);
+}
+
+settingsImages.forEach(image => { image.hidden = false; });
+workflow.classList.add('is-scroll-linked');
+addEventListener('scroll', scheduleSettings, { passive: true });
+addEventListener('resize', scheduleSettings, { passive: true });
+syncSettings();

@@ -132,7 +132,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
   .tool-stories article:not(.story-wide) .story-shot { height: 205px; }
   .tool-stories article:not(.story-wide) .story-shot img { width: 135%; max-width: none; }
 }
-.tool-stories .story-wide { grid-column: span 2; grid-template: auto / minmax(0, 1fr) minmax(0, 1.8fr); align-items: center; }
+.tool-stories .story-wide { grid-column: 1 / -1; grid-template: auto / minmax(0, 1fr) minmax(0, 1.8fr); align-items: center; }
 .story-wide > div { padding-bottom: 24px; }
 .story-wide .story-shot { align-self: end; }
 .tool-directory { margin-top: 20px; font-size: 14px; }
@@ -168,7 +168,20 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .workflow-shot { margin: 0; padding: clamp(14px, 4vw, 40px); border-radius: var(--radius); background: linear-gradient(135deg, #e1e6f0, #ede9ef); }
 .workflow-shot a { display: block; border-radius: var(--window-radius); overflow: hidden; box-shadow: var(--window-shadow); cursor: zoom-in; }
 .workflow-shot img { width: 100%; }
-@media (max-width: 620px) { .workflow-layout { grid-template-columns: 1fr; } }
+.workflow-layout.is-scroll-linked { align-items: start; }
+.is-scroll-linked .workflow-notes { gap: 0; }
+.is-scroll-linked .workflow-notes > div { display: grid; align-content: center; min-height: clamp(230px, 49vh, 420px); }
+.is-scroll-linked .workflow-shot { position: sticky; top: max(64px, 12svh); z-index: 1; }
+.is-scroll-linked .workflow-shot a { display: grid; }
+.is-scroll-linked .workflow-shot img { grid-area: 1 / 1; max-height: calc(100svh - 170px); object-fit: contain; opacity: 0; transition: opacity 220ms ease-in-out; }
+.is-scroll-linked .workflow-shot img.is-current { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .is-scroll-linked .workflow-shot img { transition: none; } }
+@media (max-width: 620px) {
+  .workflow-layout { grid-template-columns: 1fr; }
+  .is-scroll-linked .workflow-shot { grid-row: 1; top: 57px; padding: 10px; }
+  .is-scroll-linked .workflow-shot img { max-height: 32svh; }
+  .is-scroll-linked .workflow-notes > div { min-height: 43svh; }
+}
 .download img { margin: 0 auto 14px; }
 .download > p { color: var(--muted); margin: 9px auto 16px; }
 .download-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f7f7f7">
   <title>RTool — Bộ công cụ cho developer trên Mac</title>
   <link rel="icon" href="assets/rtool.png">
-  <link rel="stylesheet" href="site.css?v=8">
-  <script src="catalog.js?v=6" defer></script>
+  <link rel="stylesheet" href="site.css?v=9">
+  <script src="catalog.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -118,10 +118,6 @@
           <div><h3>Mã hóa &amp; giải mã</h3><p>Đổi cách biểu diễn văn bản và hình ảnh để đưa vào mã nguồn, hoặc đọc lại nội dung đã mã hóa.</p></div>
           <a class="story-shot" href="assets/tools/base64image.jpg" data-tool="base64image"><img src="assets/tools/base64image.jpg" width="2400" height="1400" alt="Xem giao diện Base64 Image Encode/Decode" loading="lazy"></a>
         </article>
-        <article class="sand">
-          <div><h3>Tạo nội dung</h3><p>Tạo mã, chuỗi và dữ liệu mẫu để dùng ngay khi cần.</p></div>
-          <a class="story-shot" href="assets/tools/qrcode.jpg" data-tool="qrcode"><img src="assets/tools/qrcode.jpg" width="2400" height="1400" alt="Xem giao diện QR Code Reader/Generator" loading="lazy"></a>
-        </article>
       </div>
       <details class="tool-directory">
         <summary>Danh sách 48 công cụ</summary>
@@ -225,12 +221,16 @@
       <p>Mở nhanh từ thanh menu hoặc bàn phím, rồi chỉnh giao diện theo thói quen.</p>
       <div class="workflow-layout">
         <div class="workflow-notes">
-          <div><h3>Mở bằng phím tắt</h3><p>Nhấn <kbd>⇧⌘Space</kbd> để mở RTool. Có thể bật tùy chọn nhận diện nội dung clipboard khi dùng phím tắt.</p></div>
           <div><h3>Chỉnh trình soạn thảo</h3><p>Chọn giao diện sáng hoặc tối, chỉnh cỡ chữ, bật xuống dòng và số dòng theo ý bạn.</p></div>
+          <div><h3>Mở bằng phím tắt</h3><p>Nhấn <kbd>⇧⌘Space</kbd> để mở RTool. Có thể bật tùy chọn nhận diện nội dung clipboard khi dùng phím tắt.</p></div>
           <div><h3>Gọi từ công cụ quen thuộc</h3><p>Mở thẳng công cụ cần dùng từ Terminal, Raycast hoặc Alfred.</p></div>
         </div>
         <figure class="workflow-shot">
-          <a href="assets/settings.png" aria-label="Xem ảnh cài đặt RTool kích thước đầy đủ"><img src="assets/settings.png" width="1040" height="1024" loading="lazy" alt="Cửa sổ Settings của RTool với tùy chọn giao diện, trình soạn thảo và phím tắt"></a>
+          <a href="assets/settings.png">
+            <img class="is-current" src="assets/settings.png" width="1040" height="1024" loading="lazy" alt="Cài đặt giao diện và trình soạn thảo">
+            <img hidden src="assets/settings-activation.png" width="1040" height="1024" loading="lazy" alt="Cài đặt phím tắt và nhận diện clipboard">
+            <img hidden src="assets/settings-integrations.png" width="1040" height="1024" loading="lazy" alt="Cài đặt tích hợp Terminal, Raycast và Alfred">
+          </a>
         </figure>
       </div>
     </section>
