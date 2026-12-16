@@ -132,7 +132,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
   .tool-stories article:not(.story-wide) .story-shot { height: 205px; }
   .tool-stories article:not(.story-wide) .story-shot img { width: 135%; max-width: none; }
 }
-.tool-stories .story-wide { grid-column: 1 / -1; grid-template: auto / minmax(0, 1fr) minmax(0, 1.8fr); align-items: center; }
+.tool-stories .story-wide { grid-column: span 2; grid-template: auto / minmax(0, 1fr) minmax(0, 1.8fr); align-items: center; }
 .story-wide > div { padding-bottom: 24px; }
 .tool-directory { margin-top: 20px; font-size: 14px; }
 .tool-directory summary { width: fit-content; padding: 10px 0; cursor: pointer; font-weight: 620; }
@@ -181,5 +181,6 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
   .facts .icon { width: 18px; height: 18px; }
   .feature { gap: 13px; padding-top: 20px; }
   .tool-stories, .tool-stories .story-wide { grid-template-columns: minmax(0, 1fr); }
+  .tool-stories .story-wide { grid-column: auto; }
   .story-wide > div { padding-bottom: 0; }
 }
