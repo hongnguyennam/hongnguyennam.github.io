@@ -67,7 +67,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .facts small, .category-index small { font-size: 12px; }
 
 .showcase { margin-top: clamp(66px, 7vw, 96px); }
-.catalog, .download { margin-top: var(--section-gap); }
+.catalog, .download, .large-files { margin-top: var(--section-gap); }
 .showcase-heading { margin-bottom: clamp(19px, 2.5vw, 24px); }
 .showcase-rail {
   position: relative; display: grid; grid-auto-flow: column;
@@ -95,16 +95,25 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .window img { width: 100%; }
 .feature-tail { scroll-snap-align: none; }
 .showcase-controls { display: flex; align-items: center; justify-content: center; margin-top: 18px; gap: 8px; }
-.rail-step, .rail-jump { min-height: 44px; border: 0; background: var(--control); }
+.rail-step, .rail-dots { min-height: 44px; border: 0; background: var(--control); }
 .rail-step { display: grid; place-items: center; min-width: 44px; border-radius: 50%; cursor: pointer; }
-.rail-step:hover:not([aria-disabled='true']), .rail-jump:hover { background: #e1e1e4; }
+.rail-step:hover:not([aria-disabled='true']) { background: #e1e1e4; }
 .rail-step[aria-disabled='true'] { color: #89898d; cursor: default; }
-.rail-jump { position: relative; display: grid; place-items: center; border-radius: 999px; }
-.rail-position { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 94px; padding: 0 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
-.rail-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.rail-jump:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.rail-dots { display: flex; align-items: center; padding-inline: 4px; border-radius: 999px; }
+.rail-dots button { display: grid; place-items: center; padding: 0; width: 30px; min-height: 44px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+.rail-dots button::after { content: ''; width: 7px; height: 7px; border-radius: 999px; background: #76767c; }
+.rail-dots button.is-edge::after { width: 5px; height: 5px; }
+.rail-dots button[aria-current='true']::after { width: 16px; height: 7px; background: var(--ink); }
+.rail-dots button:hover::after { background: var(--ink); }
 .rail-play .play-icon, .rail-play.is-paused .pause-icon { display: none; }
 .rail-play.is-paused .play-icon { display: initial; }
+
+.large-files > p { margin-top: 8px; max-width: 64ch; color: var(--muted); }
+.file-workflows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.file-workflows article { min-width: 0; padding: clamp(19px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.file-workflows h3 { font-size: 19px; margin: 8px 0 7px; }
+.file-workflows p { color: var(--muted); }
+.file-workflows pre { margin: 12px 0 0; padding: 10px 12px; border-radius: 9px; background: var(--paper); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .catalog-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 15px 20px; margin-bottom: 26px; }
 .catalog-heading p, .tool-group > header > p { color: var(--muted); margin-top: 8px; }
@@ -139,7 +148,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
   background: var(--surface); color: var(--ink); box-shadow: 0 18px 80px #15151555;
 }
 .viewer::backdrop { background: #171717ad; }
-.viewer-head, .viewer-footer, .viewer-nav, .viewer-links { display: flex; align-items: center; gap: 8px; }
+.viewer-head, .viewer-footer, .viewer-nav { display: flex; align-items: center; gap: 8px; }
 .viewer-head, .viewer-footer { justify-content: space-between; }
 .viewer-head { align-items: start; margin-bottom: 12px; }
 .viewer-head h2 { font-size: clamp(18px, 2.5vw, 26px); margin-top: 4px; }
@@ -167,6 +176,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
   .category-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 540px) {
+  .file-workflows { grid-template-columns: 1fr; }
   .hero { padding-top: 43px; }
   .facts { gap: 8px; margin-top: 24px; }
   .facts li { flex-direction: column; align-items: start; gap: 6px; }
