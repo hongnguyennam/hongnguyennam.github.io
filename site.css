@@ -67,7 +67,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .facts small { font-size: 12px; }
 
 .showcase { margin-top: clamp(66px, 7vw, 96px); }
-.catalog, .download, .large-files, .workflow { margin-top: var(--section-gap); }
+.catalog, .download, .large-files, .workflow, .questions { margin-top: var(--section-gap); }
 .showcase-heading { margin-bottom: clamp(19px, 2.5vw, 24px); }
 .showcase-rail {
   position: relative; display: grid; grid-auto-flow: column;
@@ -203,6 +203,14 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .button { background: var(--ink); color: var(--surface); font-weight: 630; }
 .button:hover { background: #363638; }
 .download .download-note { max-width: 54ch; font-size: 12px; margin: 14px auto 0; }
+.questions { margin-bottom: clamp(30px, 6vw, 64px); }
+.question-list { margin-top: 20px; border-top: 1px solid var(--line); }
+.question-list details { border-bottom: 1px solid var(--line); }
+.question-list summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding-block: 12px; font-weight: 600; cursor: pointer; list-style: none; }
+.question-list summary::-webkit-details-marker { display: none; }
+.question-list summary::after { content: '+' / ''; color: var(--muted); font-size: 20px; flex: none; }
+.question-list details[open] summary::after { content: '−' / ''; }
+.question-list p { max-width: 64ch; margin-bottom: 16px; color: var(--muted); }
 .footer { min-height: 82px; color: var(--muted); font-size: 13px; }
 
 @media (max-width: 540px) {
