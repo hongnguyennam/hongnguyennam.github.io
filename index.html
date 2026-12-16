@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f7f7f7">
   <title>RTool — Bộ công cụ cho developer trên Mac</title>
   <link rel="icon" href="assets/rtool.png">
-  <link rel="stylesheet" href="site.css?v=4">
-  <script src="catalog.js?v=4" defer></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script src="catalog.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -87,7 +87,7 @@
         <article>
           <svg class="icon" aria-hidden="true"><use href="#icon-preview"/></svg>
           <h3>Trong ứng dụng</h3>
-          <p>Chọn công cụ, bấm nút thư mục để mở file. Tắt <strong>Live</strong> nếu không muốn chạy lại sau mỗi lần sửa; bấm <strong>Run</strong> khi cần, rồi lưu kết quả từ khung Output.</p>
+          <p>Chọn công cụ, bấm nút thư mục để mở file. Tắt <strong>Live</strong> nếu không muốn chạy lại sau mỗi lần sửa. Khi cần xử lý, bấm <strong>Run</strong> rồi lưu kết quả từ khung Output.</p>
         </article>
         <article>
           <svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>
@@ -102,26 +102,28 @@
     <section class="wrap catalog" id="tools" aria-labelledby="tools-title">
       <div class="catalog-heading">
         <div>
+          <p class="catalog-kicker">Danh mục RTool</p>
           <h2 id="tools-title">Tất cả 48 công cụ.</h2>
-          <p>Chọn nhóm công cụ hoặc tìm theo tên. Bấm vào ảnh để xem chi tiết.</p>
+          <p>Từ định dạng JSON đến tạo mã QR. Chọn một nhóm để xem giao diện hoặc tìm ngay công cụ bạn cần.</p>
           <noscript><p>Bật JavaScript để duyệt ảnh và tìm kiếm. Các liên kết dưới đây mở công cụ trong RTool.</p></noscript>
         </div>
         <div class="tool-search" hidden>
           <label for="tool-query">Tìm công cụ</label>
           <input id="tool-query" type="search" placeholder="Ví dụ: JSON, QR, EXIF" autocomplete="off" aria-controls="tool-groups">
-          <p id="tool-count" role="status" aria-live="polite"></p>
         </div>
       </div>
       <nav class="category-index" aria-label="Nhóm công cụ">
-        <a href="#format-title"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg><span><strong>Định dạng &amp; kiểm tra</strong><small>JSON · XML · SQL · CSS</small></span></a>
-        <a href="#convert-title"><svg class="icon" aria-hidden="true"><use href="#icon-convert"/></svg><span><strong>Chuyển đổi dữ liệu</strong><small>YAML · CSV · PHP · cURL</small></span></a>
-        <a href="#inspect-title"><svg class="icon" aria-hidden="true"><use href="#icon-preview"/></svg><span><strong>Phân tích &amp; xem trước</strong><small>Markdown · Diff · EXIF</small></span></a>
-        <a href="#generate-title"><svg class="icon" aria-hidden="true"><use href="#icon-generate"/></svg><span><strong>Tạo nội dung</strong><small>UUID · QR · Hash · Mật khẩu</small></span></a>
-        <a href="#encode-title"><svg class="icon" aria-hidden="true"><use href="#icon-encode"/></svg><span><strong>Mã hóa &amp; giải mã</strong><small>Base64 · URL · HTML</small></span></a>
+        <a class="ice" href="#format-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span><span><strong>Định dạng &amp; kiểm tra</strong><small>JSON · XML · SQL</small></span></a>
+        <a class="lilac" href="#convert-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-convert"/></svg></span><span><strong>Chuyển đổi dữ liệu</strong><small>YAML · CSV · cURL</small></span></a>
+        <a class="sky" href="#inspect-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-preview"/></svg></span><span><strong>Phân tích &amp; xem trước</strong><small>Markdown · Diff · EXIF</small></span></a>
+        <a class="mint" href="#generate-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-generate"/></svg></span><span><strong>Tạo nội dung</strong><small>UUID · QR · Hash</small></span></a>
+        <a class="sand" href="#encode-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-encode"/></svg></span><span><strong>Mã hóa &amp; giải mã</strong><small>Base64 · URL · HTML</small></span></a>
+        <a class="category-all" href="#tool-groups"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg></span><span><strong>Xem tất cả</strong><small>5 nhóm công cụ</small></span></a>
       </nav>
+      <p id="tool-count" role="status"></p>
       <div id="tool-groups">
-        <section class="tool-group" aria-labelledby="format-title">
-          <header><p class="eyebrow">01 · Format &amp; Validate</p><h3 id="format-title">Định dạng &amp; kiểm tra</h3></header>
+        <section class="tool-group ice" aria-labelledby="format-title">
+          <header><div><h3 id="format-title">Định dạng &amp; kiểm tra</h3><p class="eyebrow">Format &amp; Validate</p></div></header>
           <ul>
             <li><a href="rtool://jsonformatter">JSON Format/Validate</a></li>
             <li><a href="rtool://htmlformatter">HTML Beautify/Minify</a></li>
@@ -135,8 +137,8 @@
             <li><a href="rtool://linesortdedupe">Line Sort/Dedupe</a></li>
           </ul>
         </section>
-        <section class="tool-group" aria-labelledby="convert-title">
-          <header><p class="eyebrow">02 · Convert Data</p><h3 id="convert-title">Chuyển đổi dữ liệu</h3></header>
+        <section class="tool-group lilac" aria-labelledby="convert-title">
+          <header><div><h3 id="convert-title">Chuyển đổi dữ liệu</h3><p class="eyebrow">Convert Data</p></div></header>
           <ul>
             <li><a href="rtool://querystringparser">URL Parser</a></li>
             <li><a href="rtool://yaml2json">YAML to JSON</a></li>
@@ -157,8 +159,8 @@
             <li><a href="rtool://ascii2hex">ASCII to Hex</a></li>
           </ul>
         </section>
-        <section class="tool-group" aria-labelledby="inspect-title">
-          <header><p class="eyebrow">03 · Inspect &amp; Preview</p><h3 id="inspect-title">Phân tích &amp; xem trước</h3></header>
+        <section class="tool-group sky" aria-labelledby="inspect-title">
+          <header><div><h3 id="inspect-title">Phân tích &amp; xem trước</h3><p class="eyebrow">Inspect &amp; Preview</p></div></header>
           <ul>
             <li><a href="rtool://unixtime">Unix Time Converter</a></li>
             <li><a href="rtool://jwt">JWT Debugger</a></li>
@@ -173,8 +175,8 @@
             <li data-keywords="xóa metadata gps ảnh folder batch"><a href="rtool://removeexif">Remove Image EXIF</a></li>
           </ul>
         </section>
-        <section class="tool-group" aria-labelledby="generate-title">
-          <header><p class="eyebrow">04 · Generate</p><h3 id="generate-title">Tạo nội dung</h3></header>
+        <section class="tool-group mint" aria-labelledby="generate-title">
+          <header><div><h3 id="generate-title">Tạo nội dung</h3><p class="eyebrow">Generate</p></div></header>
           <ul>
             <li><a href="rtool://uuidtool">UUID/ULID Generate/Decode</a></li>
             <li><a href="rtool://loremipsum">Lorem Ipsum Generator</a></li>
@@ -183,8 +185,8 @@
             <li data-keywords="mật khẩu password passphrase pin"><a href="rtool://randomstringgenerator">Random String Generator</a></li>
           </ul>
         </section>
-        <section class="tool-group" aria-labelledby="encode-title">
-          <header><p class="eyebrow">05 · Encode &amp; Decode</p><h3 id="encode-title">Mã hóa &amp; giải mã</h3></header>
+        <section class="tool-group sand" aria-labelledby="encode-title">
+          <header><div><h3 id="encode-title">Mã hóa &amp; giải mã</h3><p class="eyebrow">Encode &amp; Decode</p></div></header>
           <ul>
             <li><a href="rtool://base64encode">Base64 String Encode/Decode</a></li>
             <li><a href="rtool://base64image">Base64 Image Encode/Decode</a></li>
@@ -194,7 +196,10 @@
           </ul>
         </section>
       </div>
-      <p class="empty-tools" hidden>Không tìm thấy công cụ nào. Thử một từ khóa khác.</p>
+      <div class="empty-tools" hidden>
+        <p>Không tìm thấy công cụ nào. Thử tìm theo định dạng hoặc mục đích, như <strong>JSON</strong> hay <strong>xóa EXIF</strong>.</p>
+        <button class="viewer-control" type="button" id="clear-tool-query">Xóa tìm kiếm</button>
+      </div>
       <p class="cli-note">Dùng Terminal? <code>rtool-cli list</code> liệt kê toàn bộ công cụ từ dòng lệnh.</p>
     </section>
     <dialog class="viewer" aria-labelledby="viewer-title">
