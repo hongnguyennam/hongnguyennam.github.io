@@ -1,4 +1,6 @@
-const search = document.querySelector('.tool-search');
+const catalog = document.querySelector('.catalog');
+const showAll = catalog.querySelector('.category-all');
+const search = catalog.querySelector('.tool-search');
 const query = document.querySelector('#tool-query');
 const count = document.querySelector('#tool-count');
 const empty = document.querySelector('.empty-tools');
@@ -17,15 +19,19 @@ function normalize(text) {
 
 const groups = Array.from(document.querySelectorAll('.tool-group'), group => {
   const category = group.querySelector('h3').textContent;
-  const header = group.querySelector('header').textContent;
-  const shortcut = document.querySelector(`.category-index a[href="#${group.getAttribute('aria-labelledby')}"]`);
-  const tools = Array.from(group.querySelectorAll('li'), item => {
+  const header = group.querySelector('header');
+  const description = header.querySelector('.eyebrow').textContent;
+  const shortcut = catalog.querySelector(`.category-index a[href="#${group.getAttribute('aria-labelledby')}"]`);
+  const groupCount = document.createElement('p');
+  groupCount.className = 'group-count';
+  header.append(groupCount);
+  const tools = Array.from(group.querySelectorAll('li'), (item, index) => {
     const link = item.querySelector('a');
     const name = link.textContent;
     const app = link.getAttribute('href');
     const id = new URL(app).hostname;
     const image = `assets/tools/${id}.jpg`;
-    const text = normalize(`${name} ${id} ${item.dataset.keywords ?? ''} ${header}`);
+    const text = normalize(`${name} ${id} ${item.dataset.keywords ?? ''} ${category} ${description}`);
     const thumbnail = document.createElement('img');
     thumbnail.className = 'tool-thumb';
     thumbnail.alt = '';
@@ -34,6 +40,10 @@ const groups = Array.from(document.querySelectorAll('.tool-group'), group => {
     thumbnail.loading = 'lazy';
     thumbnail.decoding = 'async';
     thumbnail.src = `assets/thumbs/${id}.jpg`;
+    if (index === 0) {
+      thumbnail.srcset = `${thumbnail.getAttribute('src')} 480w, ${image} 2400w`;
+      thumbnail.sizes = '(max-width: 540px) 85vw, (max-width: 990px) 62vw, 580px';
+    }
     const label = document.createElement('span');
     label.className = 'tool-name';
     label.textContent = name;
@@ -44,10 +54,19 @@ const groups = Array.from(document.querySelectorAll('.tool-group'), group => {
     bindPreview(link, tool, () => allTools.filter(({ item }) => !item.hidden));
     return tool;
   });
-  return { group, shortcut, tools };
+  const badge = document.createElement('span');
+  badge.className = 'category-count';
+  badge.textContent = tools.length;
+  shortcut.append(badge);
+  return { group, shortcut, tools, groupCount };
 });
 
 const allTools = groups.flatMap(({ tools }) => tools);
+const allBadge = document.createElement('span');
+allBadge.className = 'category-count';
+allBadge.textContent = allTools.length;
+showAll.append(allBadge);
+let selectedGroup = groupForHash();
 let previewTools = [];
 let viewedIndex = 0;
 let opener;
@@ -92,25 +111,60 @@ viewer.addEventListener('keydown', event => {
 });
 viewer.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 
+function groupForHash() {
+  return location.hash === showAll.hash ? null :
+    groups.find(({ shortcut }) => shortcut.hash === location.hash) ?? groups[0];
+}
+
 function filterTools() {
   const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
+  const current = searching ? null : selectedGroup;
+  catalog.classList.toggle('category-view', current !== null);
+  showAll.setAttribute('aria-current', !searching && !current);
   let total = 0;
-  for (const { group, shortcut, tools } of groups) {
+  for (const entry of groups) {
+    const { group, shortcut, tools, groupCount } = entry;
     let matches = 0;
     for (const { item, text } of tools) {
-      const match = terms.every(term => text.includes(term));
+      const match = (!current || current === entry) && terms.every(term => text.includes(term));
       item.hidden = !match;
       if (match) matches++;
     }
     group.hidden = matches === 0;
-    shortcut.hidden = group.hidden;
+    shortcut.setAttribute('aria-current', current === entry);
+    groupCount.textContent = `${matches} công cụ`;
     total += matches;
   }
-  count.textContent = terms.length ? `${total} công cụ phù hợp` : '';
+  count.textContent = searching ? `${total} công cụ phù hợp` : '';
   empty.hidden = total > 0;
 }
 
+function selectCategory(event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const { hash } = event.currentTarget;
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  selectedGroup = groupForHash();
+  query.value = '';
+  filterTools();
+}
+
+for (const { shortcut } of groups) shortcut.addEventListener('click', selectCategory);
+showAll.addEventListener('click', selectCategory);
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#tools' && location.hash !== showAll.hash &&
+      !groups.some(({ shortcut }) => shortcut.hash === location.hash)) return;
+  selectedGroup = groupForHash();
+  query.value = '';
+  filterTools();
+});
 query.addEventListener('input', filterTools);
+document.querySelector('#clear-tool-query').addEventListener('click', () => {
+  query.value = '';
+  filterTools();
+  query.focus();
+});
 filterTools();
 search.hidden = false;
 
