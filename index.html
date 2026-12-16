@@ -247,23 +247,39 @@
       <p class="download-note">Tải trực tiếp, không cần đăng nhập. App được ký ad-hoc, chưa được Apple công chứng.</p>
     </section>
     <section class="wrap questions" id="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title">Questions.</h2>
+      <h2 id="questions-title">Câu hỏi thường gặp</h2>
       <div class="question-list">
         <details>
-          <summary>RTool chạy trên máy Mac nào?</summary>
-          <p>Bản tải hiện tại dành cho Mac dùng chip Apple Silicon, chạy macOS 14 trở lên.</p>
+          <summary>Dữ liệu tôi nhập hoặc mở bằng RTool có bị gửi đi đâu không?</summary>
+          <p>Các công cụ xử lý dữ liệu ngay trên Mac. RTool không gửi nội dung đã dán, tệp mở trong app hay kết quả xử lý lên máy chủ. Dữ liệu nhập, kết quả và khóa bí mật cũng không được lưu vào phần cài đặt.</p>
         </details>
         <details>
-          <summary>Cài RTool như thế nào?</summary>
-          <p>Bấm <a href="#download">Tải cho Mac</a>, giải nén ZIP rồi kéo RTool vào Applications. App được ký ad-hoc, chưa được Apple công chứng.</p>
+          <summary>RTool có đọc clipboard trong nền không?</summary>
+          <p>RTool chỉ đọc clipboard khi bạn yêu cầu, chẳng hạn khi bấm phím tắt toàn cục và đã bật nhận diện clipboard. Bạn có thể tắt nhận diện trong <strong>Settings → Shortcuts</strong>. Nếu một liên kết từ ứng dụng khác yêu cầu đọc clipboard, RTool sẽ hỏi trước.</p>
         </details>
         <details>
-          <summary>Có cần mạng hoặc tài khoản không?</summary>
-          <p>Không cần tài khoản để tải app. Các công cụ xử lý dữ liệu ngay trên máy, không cần kết nối mạng khi sử dụng.</p>
+          <summary>Bản tải này có an toàn không? Vì sao macOS có thể cảnh báo?</summary>
+          <p>Bản tải trên trang này được ký ad-hoc, chưa được Apple công chứng. Vì vậy macOS có thể cảnh báo hoặc chặn lần mở đầu tiên. Chỉ mở bản tải từ nguồn bạn tin cậy và không tắt Gatekeeper cho toàn hệ thống để chạy app.</p>
         </details>
         <details>
-          <summary>Tìm đủ 48 công cụ ở đâu?</summary>
-          <p>Mở <a href="#tools">mục Công cụ</a> và bấm “Danh sách 48 công cụ”. Có thể xem ảnh của từng công cụ ở dải slide phía trên.</p>
+          <summary>Điều gì xảy ra khi xem trước HTML có script hoặc ảnh từ Internet?</summary>
+          <p>HTML Preview chặn tài nguyên ngoài, chuyển trang và tải xuống. JavaScript nội tuyến tắt mặc định. Chỉ bật trong Options nếu bạn tin cậy nội dung. Nếu xuất HTML rồi mở bằng trình duyệt, trang đó tuân theo chính sách của trình duyệt, không còn nằm trong chế độ xem trước của RTool.</p>
+        </details>
+        <details>
+          <summary>JWT báo chữ ký hợp lệ thì token đã dùng được chưa?</summary>
+          <p>Chưa chắc. JWT Debugger chỉ xác minh chữ ký. Bạn vẫn phải kiểm tra các claim như thời hạn, bên phát hành và đối tượng nhận. Nếu cần ký token, nhập khóa trong app thay vì truyền qua đối số Terminal, nơi khóa có thể nằm lại trong lịch sử lệnh.</p>
+        </details>
+        <details>
+          <summary>Xóa EXIF hàng loạt có ghi đè ảnh gốc hoặc làm đổi chất lượng ảnh không?</summary>
+          <p>Ảnh gốc được giữ nguyên. Bản đã xử lý nằm trong thư mục <code>EXIF Removed</code>, giữ cấu trúc thư mục con. JPEG và HEIC được nén lại khi xuất, nên bản mới có thể khác về kích thước tệp hoặc chất lượng.</p>
+        </details>
+        <details>
+          <summary>Có cách nào xử lý file lớn mà không chạy lại sau mỗi lần sửa?</summary>
+          <p>Mở tệp trực tiếp trong công cụ, tắt <strong>Live</strong> rồi bấm <strong>Run</strong> khi cần. Nếu không cần xem hoặc sửa nội dung trong trình soạn thảo, có thể <a href="#large-files">đọc tệp và ghi kết quả bằng Terminal</a>.</p>
+        </details>
+        <details>
+          <summary>Đổi dữ liệu sang Base64 có giữ bí mật nội dung không?</summary>
+          <p>Không. Base64 chỉ đổi cách biểu diễn dữ liệu và có thể giải mã mà không cần khóa. Đừng dùng Base64 để bảo vệ mật khẩu, khóa API hoặc tệp riêng tư.</p>
         </details>
       </div>
     </section>
