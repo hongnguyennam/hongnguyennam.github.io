@@ -155,7 +155,7 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .viewer-head h2 { font-size: clamp(18px, 2.5vw, 26px); margin-top: 4px; }
 .viewer-footer { flex-wrap: wrap; margin-top: 10px; }
 .viewer-shot { width: 100%; max-height: max(220px, calc(100dvh - 180px)); object-fit: contain; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); }
-.viewer-control, .button, .text-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; min-height: 44px; padding: 6px 13px; border-radius: 999px; font-size: 13px; }
+.viewer-control, .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; min-height: 44px; padding: 6px 13px; border-radius: 999px; font-size: 13px; }
 .viewer-control { min-width: 44px; padding-inline: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .viewer-control:hover:not([aria-disabled='true']) { background: var(--control); }
 .viewer-control[aria-disabled='true'] { color: var(--muted); opacity: .55; cursor: default; }
@@ -200,11 +200,8 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 @media (prefers-reduced-motion: reduce) { .workflow-shot img { transition: none; } }
 .download img { margin: 0 auto 14px; }
 .download > p { color: var(--muted); margin: 9px auto 16px; }
-.download-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .button { background: var(--ink); color: var(--surface); font-weight: 630; }
 .button:hover { background: #363638; }
-.text-link { background: var(--surface); }
-.text-link:hover { text-decoration: underline; }
 .download .download-note { max-width: 54ch; font-size: 12px; margin: 14px auto 0; }
 .footer { min-height: 82px; color: var(--muted); font-size: 13px; }
 
