@@ -63,6 +63,7 @@ function bindPreview(link, tool, getTools) {
     opener = link;
     showImage(previewTools.indexOf(tool));
     viewer.showModal();
+    scheduleAutoplay();
   });
 }
 
@@ -72,7 +73,7 @@ function showImage(index) {
   viewedIndex = index;
   title.textContent = tool.name;
   categoryLabel.textContent = tool.category;
-  shot.alt = `Ảnh chụp giao diện ${tool.name} trong Rtool`;
+  shot.alt = `Ảnh chụp giao diện ${tool.name} trong RTool`;
   shot.src = tool.image;
   original.href = tool.image;
   openApp.href = tool.app;
@@ -116,64 +117,191 @@ filterTools();
 search.hidden = false;
 
 const rail = document.querySelector('#showcase-rail');
-const cards = [...rail.children];
-const highlights = cards.map(card => card.querySelector('[data-preview]'));
-const featuredTools = highlights.map(link => allTools.find(({ id }) => id === link.dataset.preview));
-highlights.forEach((link, index) => bindPreview(link, featuredTools[index], () => featuredTools));
-
 const controls = document.querySelector('.showcase-controls');
-const dotsContainer = controls.querySelector('.rail-dots');
 const prevCard = controls.querySelector('#previous-feature');
 const nextCard = controls.querySelector('#next-feature');
+const play = controls.querySelector('#play-feature');
+const jump = controls.querySelector('#feature-jump');
+const counter = controls.querySelector('#feature-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let activeCard = -1;
+const dwell = 5000;
 
-function scrollToCard(index, animate = false) {
-  if (!cards[index]) return;
-  const smooth = animate && !reducedMotion.matches;
-  rail.scrollTo({
-    left: cards[index].offsetLeft - cards[0].offsetLeft,
-    behavior: smooth ? 'smooth' : 'instant',
-  });
-  if (!smooth) syncRail();
+const leads = new Map([...rail.querySelectorAll('[data-preview]')].map(link => [link.dataset.preview, link.closest('article')]));
+const toolsById = new Map(allTools.map(tool => [tool.id, tool]));
+const slideTools = [...leads.keys()].map(id => toolsById.get(id)).concat(allTools.filter(({ id }) => !leads.has(id)));
+const themes = ['ice', 'lilac', 'sky', 'mint', 'sand'];
+const cards = slideTools.map((tool, index) => {
+  jump.add(new Option(`${index + 1}. ${tool.name}`, index));
+  if (leads.has(tool.id)) return leads.get(tool.id);
+
+  const card = document.createElement('article');
+  card.className = `feature ${themes[index % themes.length]}`;
+  const copy = document.createElement('div');
+  copy.className = 'feature-copy';
+  const heading = document.createElement('h3');
+  heading.textContent = tool.name;
+  const category = document.createElement('p');
+  category.textContent = tool.category;
+  copy.append(heading, category);
+
+  const link = document.createElement('a');
+  link.className = 'window';
+  link.href = tool.image;
+  const image = document.createElement('img');
+  image.width = 2400;
+  image.height = 1400;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.alt = `Ảnh chụp giao diện ${tool.name} trong RTool`;
+  image.src = tool.image;
+  link.append(image);
+  card.append(copy, link);
+  rail.append(card);
+  return card;
+});
+
+const windows = cards.map(card => card.querySelector('.window'));
+windows.forEach((link, index) => bindPreview(link, slideTools[index], () => slideTools));
+
+const slideCount = cards.length;
+// A copy of the beginning lets the last slide roll forward without crossing the whole rail.
+const [loopStart, loopPeek] = cards.slice(0, 2).map(card => {
+  const copy = card.cloneNode(true);
+  copy.inert = true;
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelector('img').loading = 'lazy';
+  rail.append(copy);
+  return copy;
+});
+loopPeek.classList.add('feature-tail');
+
+let activeCard = -1;
+let destination = null;
+let playing = true;
+let inView = false;
+let hovering = false;
+let contact = null;
+let autoplayTimer;
+let settleTimer;
+
+function scheduleAutoplay() {
+  clearTimeout(autoplayTimer);
+  if (!playing || reducedMotion.matches || !inView || document.hidden || hovering || contact !== null ||
+      destination !== null || settleTimer !== undefined || viewer.open ||
+      rail.contains(document.activeElement) || document.activeElement === jump) return;
+  autoplayTimer = setTimeout(() => scrollToCard(activeCard + 1), dwell);
 }
 
-const dots = cards.map((card, index) => {
-  const dot = document.createElement('button');
-  dot.type = 'button';
-  dot.setAttribute('aria-label', card.querySelector('h3').textContent);
-  dot.setAttribute('aria-controls', rail.id);
-  dot.addEventListener('click', () => scrollToCard(index, true));
-  return dot;
-});
-dotsContainer.append(...dots);
+function scrollToCard(index) {
+  if (index < 0 || index > slideCount) return;
+  const from = destination ?? activeCard;
+  const card = cards[index] ?? loopStart;
+  const left = card.offsetLeft - cards[0].offsetLeft;
+  clearTimeout(autoplayTimer);
+  if (Math.abs(rail.scrollLeft - left) < 1) {
+    settleRail();
+    return;
+  }
+  destination = index;
+  const neighboring = Math.abs(index - from) <= 1;
+  rail.scrollTo({ left, behavior: neighboring && !reducedMotion.matches ? 'smooth' : 'instant' });
+}
 
 function syncRail() {
-  const origin = cards[0].offsetLeft;
-  const closest = cards.reduce((nearest, card, index) => {
-    const distance = Math.abs(card.offsetLeft - origin - rail.scrollLeft);
-    return distance < Math.abs(cards[nearest].offsetLeft - origin - rail.scrollLeft) ? index : nearest;
-  }, 0);
-  if (closest === activeCard) return;
-  activeCard = closest;
-  dots.forEach((dot, index) => {
-    dot.setAttribute('aria-current', index === activeCard);
-    highlights[index].tabIndex = index === activeCard ? 0 : -1;
-  });
-  prevCard.setAttribute('aria-disabled', activeCard === 0);
-  nextCard.setAttribute('aria-disabled', activeCard === cards.length - 1);
+  const stride = cards[1].offsetLeft - cards[0].offsetLeft;
+  const nearest = Math.max(0, Math.round(rail.scrollLeft / stride));
+  const index = nearest >= slideCount ? 0 : nearest;
+  if (index === activeCard) return;
+  if (activeCard >= 0) windows[activeCard].tabIndex = -1;
+  else windows.forEach(link => { link.tabIndex = -1; });
+  activeCard = index;
+  windows[index].tabIndex = 0;
+  counter.textContent = `${index + 1} / ${slideCount}`;
+  prevCard.setAttribute('aria-disabled', index === 0);
 }
 
-prevCard.addEventListener('click', () => scrollToCard(activeCard - 1));
-nextCard.addEventListener('click', () => scrollToCard(activeCard + 1));
-rail.addEventListener('scroll', syncRail, { passive: true });
+function settleRail() {
+  clearTimeout(settleTimer);
+  settleTimer = undefined;
+  destination = null;
+  // Preserve the visual position while returning the clone to its original.
+  if (rail.scrollLeft >= loopStart.offsetLeft - cards[0].offsetLeft - 1) {
+    rail.scrollTo({ left: 0, behavior: 'instant' });
+  }
+  syncRail();
+  jump.selectedIndex = activeCard;
+  scheduleAutoplay();
+}
+
+function step(direction) {
+  scrollToCard((destination ?? activeCard) + direction);
+}
+
+function syncPlayButton() {
+  play.hidden = reducedMotion.matches;
+  play.classList.toggle('is-paused', !playing);
+  play.setAttribute('aria-label', playing ? 'Tạm dừng tự chuyển ảnh' : 'Bật tự chuyển ảnh');
+  scheduleAutoplay();
+}
+
+function finishContact(event) {
+  if (event.pointerId !== contact) return;
+  contact = null;
+  scheduleAutoplay();
+}
+
+prevCard.addEventListener('click', () => step(-1));
+nextCard.addEventListener('click', () => step(1));
+jump.addEventListener('change', () => scrollToCard(Number(jump.value)));
+jump.addEventListener('focus', scheduleAutoplay);
+jump.addEventListener('blur', scheduleAutoplay);
+play.addEventListener('click', () => {
+  playing = !playing;
+  syncPlayButton();
+});
+rail.addEventListener('scroll', () => {
+  clearTimeout(autoplayTimer);
+  clearTimeout(settleTimer);
+  syncRail();
+  settleTimer = setTimeout(settleRail, 140);
+}, { passive: true });
+rail.addEventListener('pointerenter', event => {
+  hovering = event.pointerType === 'mouse';
+  scheduleAutoplay();
+});
+rail.addEventListener('pointerleave', () => {
+  hovering = false;
+  scheduleAutoplay();
+});
+rail.addEventListener('pointerdown', event => {
+  contact = event.pointerId;
+  scheduleAutoplay();
+});
+window.addEventListener('pointerup', finishContact);
+window.addEventListener('pointercancel', finishContact);
+rail.addEventListener('focusin', scheduleAutoplay);
+rail.addEventListener('focusout', () => queueMicrotask(scheduleAutoplay));
 rail.addEventListener('keydown', event => {
   if (event.target !== rail || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'Tab' && destination !== null) {
+    event.preventDefault();
+    windows[destination % slideCount].focus({ preventScroll: true });
+    return;
+  }
   const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
   if (!direction) return;
   event.preventDefault();
-  scrollToCard(activeCard + direction);
+  step(direction);
 });
+document.addEventListener('visibilitychange', scheduleAutoplay);
+viewer.addEventListener('close', scheduleAutoplay);
+reducedMotion.addEventListener('change', syncPlayButton);
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting && entry.intersectionRatio >= .25;
+  scheduleAutoplay();
+}, { threshold: .25 }).observe(rail);
 
 syncRail();
+jump.selectedIndex = activeCard;
+syncPlayButton();
 controls.hidden = false;
