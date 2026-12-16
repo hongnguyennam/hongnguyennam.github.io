@@ -19,6 +19,7 @@ function normalize(text) {
 const groups = Array.from(document.querySelectorAll('.tool-group'), group => {
   const category = group.querySelector('h3').textContent;
   const header = group.querySelector('header').textContent;
+  const shortcut = document.querySelector(`.category-index a[href="#${group.getAttribute('aria-labelledby')}"]`);
   const tools = Array.from(group.querySelectorAll('li'), item => {
     const link = item.querySelector('a');
     const name = link.textContent;
@@ -40,16 +41,11 @@ const groups = Array.from(document.querySelectorAll('.tool-group'), group => {
     link.classList.add('tool-shot');
     link.href = image;
     link.replaceChildren(thumbnail, label);
-    const tool = { item, link, name, app, image, category, text };
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-          typeof viewer.showModal !== 'function') return;
-      event.preventDefault();
-      showViewer(tool);
-    });
+    const tool = { id, item, name, app, image, category, text };
+    bindPreview(link, tool, () => allTools.filter(({ item }) => !item.hidden));
     return tool;
   });
-  return { group, tools };
+  return { group, shortcut, tools };
 });
 
 const allTools = groups.flatMap(({ tools }) => tools);
@@ -57,11 +53,17 @@ let previewTools = [];
 let viewedIndex = 0;
 let opener;
 
-function showViewer(tool) {
-  previewTools = allTools.filter(({ item }) => !item.hidden);
-  opener = tool.link;
-  showImage(previewTools.indexOf(tool));
-  viewer.showModal();
+function bindPreview(link, tool, getTools) {
+  if (typeof viewer.showModal !== 'function') return;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    previewTools = getTools();
+    opener = link;
+    showImage(previewTools.indexOf(tool));
+    viewer.showModal();
+  });
 }
 
 function showImage(index) {
@@ -75,8 +77,8 @@ function showImage(index) {
   original.href = tool.image;
   openApp.href = tool.app;
   position.textContent = `${index + 1} / ${previewTools.length}`;
-  previous.disabled = index === 0;
-  next.disabled = index === previewTools.length - 1;
+  previous.setAttribute('aria-disabled', index === 0);
+  next.setAttribute('aria-disabled', index === previewTools.length - 1);
 }
 
 previous.addEventListener('click', () => showImage(viewedIndex - 1));
@@ -94,7 +96,7 @@ viewer.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 function filterTools() {
   const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
   let total = 0;
-  for (const { group, tools } of groups) {
+  for (const { group, shortcut, tools } of groups) {
     let matches = 0;
     for (const { item, text } of tools) {
       const match = terms.every(term => text.includes(term));
@@ -102,6 +104,7 @@ function filterTools() {
       if (match) matches++;
     }
     group.hidden = matches === 0;
+    shortcut.hidden = group.hidden;
     total += matches;
   }
   count.textContent = terms.length ? `${total} công cụ phù hợp` : '';
@@ -111,3 +114,66 @@ function filterTools() {
 query.addEventListener('input', filterTools);
 filterTools();
 search.hidden = false;
+
+const rail = document.querySelector('#showcase-rail');
+const cards = [...rail.children];
+const highlights = cards.map(card => card.querySelector('[data-preview]'));
+const featuredTools = highlights.map(link => allTools.find(({ id }) => id === link.dataset.preview));
+highlights.forEach((link, index) => bindPreview(link, featuredTools[index], () => featuredTools));
+
+const controls = document.querySelector('.showcase-controls');
+const dotsContainer = controls.querySelector('.rail-dots');
+const prevCard = controls.querySelector('#previous-feature');
+const nextCard = controls.querySelector('#next-feature');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let activeCard = -1;
+
+function scrollToCard(index, animate = false) {
+  if (!cards[index]) return;
+  const smooth = animate && !reducedMotion.matches;
+  rail.scrollTo({
+    left: cards[index].offsetLeft - cards[0].offsetLeft,
+    behavior: smooth ? 'smooth' : 'instant',
+  });
+  if (!smooth) syncRail();
+}
+
+const dots = cards.map((card, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', card.querySelector('h3').textContent);
+  dot.setAttribute('aria-controls', rail.id);
+  dot.addEventListener('click', () => scrollToCard(index, true));
+  return dot;
+});
+dotsContainer.append(...dots);
+
+function syncRail() {
+  const origin = cards[0].offsetLeft;
+  const closest = cards.reduce((nearest, card, index) => {
+    const distance = Math.abs(card.offsetLeft - origin - rail.scrollLeft);
+    return distance < Math.abs(cards[nearest].offsetLeft - origin - rail.scrollLeft) ? index : nearest;
+  }, 0);
+  if (closest === activeCard) return;
+  activeCard = closest;
+  dots.forEach((dot, index) => {
+    dot.setAttribute('aria-current', index === activeCard);
+    highlights[index].tabIndex = index === activeCard ? 0 : -1;
+  });
+  prevCard.setAttribute('aria-disabled', activeCard === 0);
+  nextCard.setAttribute('aria-disabled', activeCard === cards.length - 1);
+}
+
+prevCard.addEventListener('click', () => scrollToCard(activeCard - 1));
+nextCard.addEventListener('click', () => scrollToCard(activeCard + 1));
+rail.addEventListener('scroll', syncRail, { passive: true });
+rail.addEventListener('keydown', event => {
+  if (event.target !== rail || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+  if (!direction) return;
+  event.preventDefault();
+  scrollToCard(activeCard + direction);
+});
+
+syncRail();
+controls.hidden = false;
