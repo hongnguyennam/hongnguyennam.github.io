@@ -32,15 +32,15 @@
       </div>
       <article class="feature blue">
         <div class="feature-copy"><p class="eyebrow">01 · Format &amp; Validate</p><h3>Định dạng và truy vấn JSON.</h3><p>Kiểm tra cú pháp, làm đẹp dữ liệu và trích đúng phần cần xem bằng JSONPath.</p></div>
-        <a class="window" href="assets/formatter.jpg" aria-label="Mở ảnh JSON Formatter kích thước đầy đủ"><img src="assets/formatter.jpg" width="1960" height="1100" alt="Rtool hiển thị JSON nguồn và truy vấn JSONPath bên trái, kết quả đã định dạng bên phải" fetchpriority="high"></a>
+        <a class="window" href="assets/tools/jsonformatter.jpg" aria-label="Mở ảnh JSON Formatter kích thước đầy đủ"><img src="assets/tools/jsonformatter.jpg" width="2400" height="1400" alt="Rtool hiển thị JSON nguồn và truy vấn JSONPath bên trái, kết quả đã định dạng bên phải" fetchpriority="high"></a>
       </article>
       <article class="feature lilac">
         <div class="feature-copy"><p class="eyebrow">02 · Code &amp; Text Diff</p><h3>Thấy rõ từng đoạn thay đổi.</h3><p>Dùng Split hoặc Unified, tô phần thêm xóa ngay trong dòng và lọc những khác biệt không cần xem.</p></div>
-        <a class="window" href="assets/diff.jpg" aria-label="Mở ảnh Code and Text Diff kích thước đầy đủ"><img src="assets/diff.jpg" width="1960" height="1100" alt="Rtool so sánh mã nguồn với các dòng thêm và xóa được tô màu" loading="lazy"></a>
+        <a class="window" href="assets/tools/textdiff.jpg" aria-label="Mở ảnh Code and Text Diff kích thước đầy đủ"><img src="assets/tools/textdiff.jpg" width="2400" height="1400" alt="Rtool so sánh mã nguồn với các dòng thêm và xóa được tô màu" loading="lazy"></a>
       </article>
       <article class="feature mint">
         <div class="feature-copy"><p class="eyebrow">03 · Remove Image EXIF</p><h3>Giữ ảnh. Bỏ dữ liệu riêng tư.</h3><p>Quét cả thư mục con, chọn ảnh cần xử lý và đối chiếu metadata trước và sau. Không ghi đè ảnh gốc.</p></div>
-        <a class="window" href="assets/exif.jpg" aria-label="Mở ảnh công cụ xóa EXIF kích thước đầy đủ"><img src="assets/exif.jpg" width="1800" height="1280" alt="Danh sách ảnh có thumbnail bên trái, ảnh xem trước và metadata bên phải" loading="lazy"></a>
+        <a class="window" href="assets/tools/removeexif.jpg" aria-label="Mở ảnh công cụ xóa EXIF kích thước đầy đủ"><img src="assets/tools/removeexif.jpg" width="2400" height="1400" alt="Danh sách ảnh có thumbnail bên trái, ảnh xem trước và metadata bên phải" loading="lazy"></a>
       </article>
     </section>
     <section class="wrap catalog" id="tools" aria-labelledby="tools-title">
@@ -48,7 +48,8 @@
         <div>
           <p class="eyebrow">Danh mục · Rtool v1.0</p>
           <h2 id="tools-title">Tất cả 48 công cụ.</h2>
-          <p>Chọn một công cụ để mở trong Rtool nếu bạn đã cài app.</p>
+          <p>48 ảnh chụp từ cửa sổ Rtool ở 1.200 × 700 pt. Chọn một ảnh để xem chi tiết.</p>
+          <noscript><p>Bật JavaScript để duyệt ảnh và tìm kiếm. Các liên kết dưới đây mở công cụ trong Rtool.</p></noscript>
         </div>
         <div class="tool-search" hidden>
           <label for="tool-query">Tìm công cụ</label>
@@ -134,6 +135,27 @@
       <p class="empty-tools" hidden>Không tìm thấy công cụ nào. Thử một từ khóa khác.</p>
       <p class="cli-note">Dùng Terminal? <code>rtool-cli list</code> liệt kê toàn bộ công cụ từ dòng lệnh.</p>
     </section>
+    <dialog class="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-head">
+        <div>
+          <p id="viewer-category" class="eyebrow"></p>
+          <h2 id="viewer-title"></h2>
+        </div>
+        <form method="dialog"><button class="viewer-control" autofocus aria-label="Đóng ảnh">Đóng</button></form>
+      </div>
+      <img class="viewer-shot" width="2400" height="1400" alt="">
+      <div class="viewer-footer">
+        <div class="viewer-nav">
+          <button class="viewer-control" type="button" id="previous-tool" aria-label="Công cụ trước">←</button>
+          <span id="viewer-position" aria-live="polite"></span>
+          <button class="viewer-control" type="button" id="next-tool" aria-label="Công cụ tiếp theo">→</button>
+        </div>
+        <div class="viewer-links">
+          <a class="viewer-control" id="viewer-original" target="_blank" rel="noopener">Ảnh gốc ↗</a>
+          <a class="viewer-control" id="viewer-open">Mở trong Rtool ↗</a>
+        </div>
+      </div>
+    </dialog>
     <section class="wrap download" id="download" aria-labelledby="download-title">
       <img src="assets/rtool.png" width="62" height="62" alt="" loading="lazy">
       <h2 id="download-title">Tải Rtool cho Mac.</h2>
