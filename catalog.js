@@ -269,21 +269,38 @@ syncPlayButton();
 controls.hidden = false;
 
 const workflow = document.querySelector('.workflow-layout');
-const steps = [...workflow.querySelector('.workflow-notes').children];
-const settingsLink = workflow.querySelector('.workflow-shot a');
-const settingsImages = [...settingsLink.querySelectorAll('img')];
+const steps = [...workflow.querySelectorAll('.workflow-step')];
+const settingsStage = document.createElement('figure');
+settingsStage.className = 'workflow-shot';
+const settingsLink = document.createElement('a');
+const settingsImages = steps.map(step => step.querySelector('img').cloneNode());
+settingsLink.append(...settingsImages);
+settingsStage.append(settingsLink);
+workflow.append(settingsStage);
+workflow.classList.add('is-scroll-linked');
+
 let currentSettings = -1;
 let settingsFrame = 0;
 
 function syncSettings() {
   settingsFrame = 0;
-  const readingLine = innerHeight * (innerWidth <= 620 ? .66 : .48);
+  const frame = settingsStage.getBoundingClientRect();
+  if (!frame.height || frame.bottom <= 0 || frame.top >= innerHeight) return;
+  const center = frame.top + frame.height / 2;
   let index = 0;
-  for (let i = 1; i < steps.length; i++) {
-    if (steps[i].getBoundingClientRect().top <= readingLine) index = i;
-  }
+  let closest = Infinity;
+  steps.forEach((step, i) => {
+    const row = step.getBoundingClientRect();
+    const distance = Math.abs(row.top + row.height / 2 - center);
+    if (distance < closest) {
+      index = i;
+      closest = distance;
+    }
+  });
   if (index === currentSettings) return;
+  if (currentSettings >= 0) steps[currentSettings].classList.remove('is-current');
   currentSettings = index;
+  steps[index].classList.add('is-current');
   settingsImages.forEach((image, i) => {
     image.classList.toggle('is-current', i === index);
     image.setAttribute('aria-hidden', i !== index);
@@ -295,8 +312,6 @@ function scheduleSettings() {
   if (!settingsFrame) settingsFrame = requestAnimationFrame(syncSettings);
 }
 
-settingsImages.forEach(image => { image.hidden = false; });
-workflow.classList.add('is-scroll-linked');
 addEventListener('scroll', scheduleSettings, { passive: true });
 addEventListener('resize', scheduleSettings, { passive: true });
 syncSettings();
