@@ -43,6 +43,11 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .nav a, .footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 13px; }
 .nav a:hover, .footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .nav .brand { gap: 6px; color: var(--ink); font-weight: 700; }
+@media (max-width: 480px) {
+  :root { scroll-padding-top: 100px; }
+  .nav nav { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 12px; row-gap: 0; }
+  .nav nav a { font-size: 12px; }
+}
 
 .hero { padding-top: clamp(50px, 5vw, 63px); }
 .edition {
