@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f7f7f7">
   <title>RTool — Bộ công cụ cho developer trên Mac</title>
   <link rel="icon" href="assets/rtool.png">
-  <link rel="stylesheet" href="site.css?v=5">
-  <script src="catalog.js?v=5" defer></script>
+  <link rel="stylesheet" href="site.css?v=6">
+  <script src="catalog.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -100,28 +100,28 @@
       </div>
     </section>
     <section class="wrap catalog" id="tools" aria-labelledby="tools-title">
-      <div class="catalog-heading">
-        <div>
-          <p class="catalog-kicker">Danh mục RTool</p>
-          <h2 id="tools-title">Tất cả 48 công cụ.</h2>
-          <p>Từ định dạng JSON đến tạo mã QR. Chọn một nhóm để xem giao diện hoặc tìm ngay công cụ bạn cần.</p>
-          <noscript><p>Bật JavaScript để duyệt ảnh và tìm kiếm. Các liên kết dưới đây mở công cụ trong RTool.</p></noscript>
-        </div>
-        <div class="tool-search" hidden>
-          <label for="tool-query">Tìm công cụ</label>
-          <input id="tool-query" type="search" placeholder="Ví dụ: JSON, QR, EXIF" autocomplete="off" aria-controls="tool-groups">
-        </div>
+      <h2 id="tools-title">48 công cụ cho công việc hằng ngày.</h2>
+      <div class="tool-stories">
+        <article class="ice">
+          <div><h3>Định dạng JSON.</h3><p>Làm đẹp dữ liệu, kiểm tra cú pháp và lọc kết quả bằng JSONPath.</p></div>
+          <a class="story-shot" href="assets/tools/jsonformatter.jpg" data-tool="jsonformatter"><img src="assets/tools/jsonformatter.jpg" width="2400" height="1400" alt="Xem giao diện JSON Format/Validate" loading="lazy"></a>
+        </article>
+        <article class="lilac">
+          <div><h3>So sánh code.</h3><p>Xem từng phần thêm và xóa ngay trong dòng, ở chế độ Split hoặc Unified.</p></div>
+          <a class="story-shot" href="assets/tools/textdiff.jpg" data-tool="textdiff"><img src="assets/tools/textdiff.jpg" width="2400" height="1400" alt="Xem giao diện Code &amp; Text Diff" loading="lazy"></a>
+        </article>
+        <article class="sky">
+          <div><h3>Xem trước Markdown.</h3><p>Vừa sửa nội dung, vừa xem bảng, hình ảnh và liên kết hiển thị bên cạnh.</p></div>
+          <a class="story-shot" href="assets/tools/markdownpreview.jpg" data-tool="markdownpreview"><img src="assets/tools/markdownpreview.jpg" width="2400" height="1400" alt="Xem giao diện Markdown Preview" loading="lazy"></a>
+        </article>
+        <article class="mint story-wide">
+          <div><h3>Xóa EXIF cho cả thư mục.</h3><p>Quét cả thư mục con, chọn từng ảnh và xem metadata trước khi lưu bản đã xử lý.</p></div>
+          <a class="story-shot" href="assets/tools/removeexif.jpg" data-tool="removeexif"><img src="assets/tools/removeexif.jpg" width="2400" height="1400" alt="Xem giao diện Remove Image EXIF" loading="lazy"></a>
+        </article>
       </div>
-      <nav class="category-index" aria-label="Nhóm công cụ">
-        <a class="ice" href="#format-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span><span><strong>Định dạng &amp; kiểm tra</strong><small>JSON · XML · SQL</small></span></a>
-        <a class="lilac" href="#convert-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-convert"/></svg></span><span><strong>Chuyển đổi dữ liệu</strong><small>YAML · CSV · cURL</small></span></a>
-        <a class="sky" href="#inspect-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-preview"/></svg></span><span><strong>Phân tích &amp; xem trước</strong><small>Markdown · Diff · EXIF</small></span></a>
-        <a class="mint" href="#generate-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-generate"/></svg></span><span><strong>Tạo nội dung</strong><small>UUID · QR · Hash</small></span></a>
-        <a class="sand" href="#encode-title"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-encode"/></svg></span><span><strong>Mã hóa &amp; giải mã</strong><small>Base64 · URL · HTML</small></span></a>
-        <a class="category-all" href="#tool-groups"><span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg></span><span><strong>Xem tất cả</strong><small>5 nhóm công cụ</small></span></a>
-      </nav>
-      <p id="tool-count" role="status"></p>
-      <div id="tool-groups">
+      <details class="tool-directory">
+        <summary>Danh sách 48 công cụ</summary>
+        <div id="tool-groups">
         <section class="tool-group ice" aria-labelledby="format-title">
           <header><div><h3 id="format-title">Định dạng &amp; kiểm tra</h3><p class="eyebrow">Format &amp; Validate</p></div></header>
           <ul>
@@ -195,12 +195,8 @@
             <li><a href="rtool://backslash">Backslash Escape/Unescape</a></li>
           </ul>
         </section>
-      </div>
-      <div class="empty-tools" hidden>
-        <p>Không tìm thấy công cụ nào. Thử tìm theo định dạng hoặc mục đích, như <strong>JSON</strong> hay <strong>xóa EXIF</strong>.</p>
-        <button class="viewer-control" type="button" id="clear-tool-query">Xóa tìm kiếm</button>
-      </div>
-      <p class="cli-note">Dùng Terminal? <code>rtool-cli list</code> liệt kê toàn bộ công cụ từ dòng lệnh.</p>
+        </div>
+      </details>
     </section>
     <dialog class="viewer" aria-labelledby="viewer-title">
       <div class="viewer-head">
