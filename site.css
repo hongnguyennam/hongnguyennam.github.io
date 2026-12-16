@@ -93,17 +93,18 @@ h3 { font-size: clamp(19px, 2.6vw, 25px); font-weight: 620; letter-spacing: -.02
 .feature p { margin-top: 7px; color: var(--muted); font-size: 14px; text-wrap: pretty; }
 .window { display: block; width: 100%; max-width: var(--image-width); border-radius: var(--window-radius); overflow: hidden; background: var(--surface); border: 1px solid #252b4024; box-shadow: var(--window-shadow); cursor: zoom-in; }
 .window img { width: 100%; }
-.showcase-controls, .rail-dots { display: flex; align-items: center; justify-content: center; }
-.showcase-controls { margin-top: 18px; gap: 8px; }
-.rail-dots { border-radius: 999px; background: var(--control); padding: 0 5px; }
-.rail-step, .rail-dots button { min-height: 44px; border: 0; cursor: pointer; }
-.rail-step { min-width: 44px; background: var(--control); border-radius: 50%; }
-.rail-step:hover:not([aria-disabled='true']) { background: #e1e1e4; }
+.feature-tail { scroll-snap-align: none; }
+.showcase-controls { display: flex; align-items: center; justify-content: center; margin-top: 18px; gap: 8px; }
+.rail-step, .rail-jump { min-height: 44px; border: 0; background: var(--control); }
+.rail-step { display: grid; place-items: center; min-width: 44px; border-radius: 50%; cursor: pointer; }
+.rail-step:hover:not([aria-disabled='true']), .rail-jump:hover { background: #e1e1e4; }
 .rail-step[aria-disabled='true'] { color: #89898d; cursor: default; }
-.rail-dots button { display: grid; place-items: center; width: 32px; background: transparent; padding: 0; border-radius: 44px; }
-.rail-dots button::after { content: ''; width: 7px; height: 7px; background: #8b8b90; border-radius: 999px; }
-.rail-dots button[aria-current='true']::after { width: 16px; background: var(--ink); }
-.rail-dots button:hover::after { background: var(--ink); }
+.rail-jump { position: relative; display: grid; place-items: center; border-radius: 999px; }
+.rail-position { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 94px; padding: 0 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rail-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.rail-jump:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.rail-play .play-icon, .rail-play.is-paused .pause-icon { display: none; }
+.rail-play.is-paused .play-icon { display: initial; }
 
 .catalog-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 15px 20px; margin-bottom: 26px; }
 .catalog-heading p, .tool-group > header > p { color: var(--muted); margin-top: 8px; }

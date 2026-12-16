@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rtool là bộ công cụ macOS để định dạng dữ liệu, so sánh code, xem Markdown và xóa EXIF ảnh ngay trên máy.">
+  <meta name="description" content="RTool là bộ công cụ macOS để định dạng dữ liệu, so sánh code, xem Markdown và xóa EXIF ảnh ngay trên máy.">
   <meta name="theme-color" content="#f7f7f7">
-  <title>Rtool — Bộ công cụ cho developer trên Mac</title>
+  <title>RTool — Bộ công cụ cho developer trên Mac</title>
   <link rel="icon" href="assets/rtool.png">
-  <link rel="stylesheet" href="site.css?v=2">
-  <script src="catalog.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="catalog.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -24,7 +24,7 @@
   </svg>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="./"><img src="assets/rtool.png" width="24" height="24" alt="">Rtool</a>
+      <a class="brand" href="./"><img src="assets/rtool.png" width="24" height="24" alt="">RTool</a>
       <nav aria-label="Điều hướng"><a href="#highlights">Khám phá</a><a href="#tools">Công cụ</a><a href="#download">Tải cho Mac</a></nav>
     </div>
   </header>
@@ -32,11 +32,11 @@
     <section class="wrap hero" aria-labelledby="title">
       <a class="edition" href="#download">
         <span class="edition-icons"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg><svg class="icon" aria-hidden="true"><use href="#icon-preview"/></svg><svg class="icon" aria-hidden="true"><use href="#icon-convert"/></svg></span>
-        <span class="edition-copy"><strong>Rtool 1.0 cho macOS</strong><span>48 công cụ cho code, dữ liệu và hình ảnh.</span></span>
+        <span class="edition-copy"><strong>RTool 1.0 cho macOS</strong><span>48 công cụ cho code, dữ liệu và hình ảnh.</span></span>
         <span class="edition-arrow" aria-hidden="true">↗</span>
       </a>
       <img class="app-icon" src="assets/rtool.png" width="96" height="96" alt="">
-      <h1 id="title">Rtool: Bộ công cụ cho Mac.</h1>
+      <h1 id="title">RTool: Bộ công cụ cho Mac.</h1>
       <p class="intro">Định dạng dữ liệu, so sánh code và xem trước tài liệu ngay trên máy.</p>
       <ul class="facts">
         <li><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg><span><strong>48 công cụ</strong><small>Trong một ứng dụng</small></span></li>
@@ -45,8 +45,8 @@
       </ul>
     </section>
     <section class="showcase" id="highlights" aria-labelledby="showcase-title">
-      <h2 class="wrap showcase-heading" id="showcase-title">Khám phá Rtool 1.0.</h2>
-      <div class="showcase-rail" id="showcase-rail" tabindex="0" role="region" aria-label="Ảnh các công cụ nổi bật">
+      <h2 class="wrap showcase-heading" id="showcase-title">Khám phá RTool 1.0.</h2>
+      <div class="showcase-rail" id="showcase-rail" tabindex="0" role="region" aria-label="Dải ảnh công cụ RTool">
         <article class="feature ice">
           <div class="feature-copy"><h3>Định dạng và truy vấn JSON.</h3><p>Kiểm tra cú pháp và trích đúng phần cần xem bằng JSONPath.</p></div>
           <a class="window" href="assets/tools/jsonformatter.jpg" data-preview="jsonformatter"><img src="assets/tools/jsonformatter.jpg" width="2400" height="1400" alt="JSON Formatter: dữ liệu nguồn và truy vấn JSONPath bên trái, kết quả bên phải" fetchpriority="high"></a>
@@ -69,9 +69,18 @@
         </article>
       </div>
       <div class="showcase-controls" hidden>
-        <button type="button" class="rail-step" id="previous-feature" aria-controls="showcase-rail" aria-label="Ảnh nổi bật trước">←</button>
-        <div class="rail-dots" role="group" aria-label="Chọn ảnh nổi bật"></div>
-        <button type="button" class="rail-step" id="next-feature" aria-controls="showcase-rail" aria-label="Ảnh nổi bật tiếp theo">→</button>
+        <button type="button" class="rail-step" id="previous-feature" aria-controls="showcase-rail" aria-label="Ảnh trước">←</button>
+        <label class="rail-jump">
+          <span class="rail-position" aria-hidden="true"><span id="feature-position"></span><span>⌄</span></span>
+          <select id="feature-jump" aria-label="Chọn công cụ trong dải ảnh" aria-controls="showcase-rail"></select>
+        </label>
+        <button type="button" class="rail-step" id="next-feature" aria-controls="showcase-rail" aria-label="Ảnh tiếp theo">→</button>
+        <button type="button" class="rail-step rail-play" id="play-feature" aria-controls="showcase-rail" aria-label="Tạm dừng tự chuyển ảnh">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+            <path class="pause-icon" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+            <path class="play-icon" d="M5 3l8 5-8 5z"/>
+          </svg>
+        </button>
       </div>
     </section>
     <section class="wrap catalog" id="tools" aria-labelledby="tools-title">
@@ -79,7 +88,7 @@
         <div>
           <h2 id="tools-title">Tất cả 48 công cụ.</h2>
           <p>Chọn nhóm công cụ hoặc tìm theo tên. Bấm vào ảnh để xem chi tiết.</p>
-          <noscript><p>Bật JavaScript để duyệt ảnh và tìm kiếm. Các liên kết dưới đây mở công cụ trong Rtool.</p></noscript>
+          <noscript><p>Bật JavaScript để duyệt ảnh và tìm kiếm. Các liên kết dưới đây mở công cụ trong RTool.</p></noscript>
         </div>
         <div class="tool-search" hidden>
           <label for="tool-query">Tìm công cụ</label>
@@ -189,13 +198,13 @@
         </div>
         <div class="viewer-links">
           <a class="viewer-control" id="viewer-original" target="_blank" rel="noopener">Ảnh gốc ↗</a>
-          <a class="viewer-control" id="viewer-open">Mở trong Rtool ↗</a>
+          <a class="viewer-control" id="viewer-open">Mở trong RTool ↗</a>
         </div>
       </div>
     </dialog>
     <section class="wrap download" id="download" aria-labelledby="download-title">
       <img src="assets/rtool.png" width="62" height="62" alt="" loading="lazy">
-      <h2 id="download-title">Tải Rtool cho Mac.</h2>
+      <h2 id="download-title">Tải RTool cho Mac.</h2>
       <p>Phiên bản 1.0.0 · macOS 14 trở lên · Apple Silicon</p>
       <div class="download-actions">
         <a class="button" href="https://github.com/hongnguyennam/Rtool/releases/download/v1.0.0/Rtool-1.0.0-macOS-arm64.zip">Tải bản ZIP <span aria-hidden="true">↓</span></a>
@@ -204,6 +213,6 @@
       <p class="download-note">Cần đăng nhập GitHub và có quyền truy cập repo. Bản build được ký ad-hoc, chưa được Apple công chứng.</p>
     </section>
   </main>
-  <footer class="wrap footer"><span>Rtool cho macOS</span><a href="https://github.com/hongnguyennam">hongnguyennam ↗</a></footer>
+  <footer class="wrap footer"><span>RTool cho macOS</span><a href="https://github.com/hongnguyennam">hongnguyennam ↗</a></footer>
 </body>
 </html>
