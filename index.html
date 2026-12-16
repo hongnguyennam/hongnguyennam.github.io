@@ -8,6 +8,7 @@
   <title>Rtool — Bộ công cụ cho developer trên Mac</title>
   <link rel="icon" href="assets/rtool.png">
   <link rel="stylesheet" href="site.css">
+  <script src="catalog.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -15,8 +16,8 @@
     <a class="brand" href="./"><img src="assets/rtool.png" width="28" height="28" alt="">Rtool</a>
     <nav aria-label="Điều hướng"><a href="#tools">Công cụ</a><a href="#download">Tải Rtool</a></nav>
   </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="title">
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
       <a class="edition" href="#download"><span>v1.0</span><span>Bản phát hành đầu tiên cho macOS <b aria-hidden="true">↗</b></span></a>
       <img class="app-icon" src="assets/rtool.png" width="86" height="86" alt="">
       <p class="eyebrow">Bộ công cụ cho developer</p>
@@ -24,9 +25,11 @@
       <p class="intro">Định dạng JSON, so sánh code, xem Markdown và xóa EXIF ảnh. Một ứng dụng, xử lý ngay trên máy.</p>
       <div class="hero-actions"><a class="button" href="#download">Tải cho Mac <span aria-hidden="true">↓</span></a><span>macOS 14+ · Apple Silicon</span></div>
     </section>
-    <section class="showcase" id="tools" aria-labelledby="tools-title">
-      <p class="eyebrow">Khám phá Rtool</p>
-      <h2 id="tools-title">Từ dữ liệu thô đến kết quả dễ đọc.</h2>
+    <section class="showcase" aria-labelledby="showcase-title">
+      <div class="wrap showcase-heading">
+        <p class="eyebrow">Khám phá Rtool</p>
+        <h2 id="showcase-title">Từ dữ liệu thô đến kết quả dễ đọc.</h2>
+      </div>
       <article class="feature blue">
         <div class="feature-copy"><p class="eyebrow">01 · Format &amp; Validate</p><h3>Định dạng và truy vấn JSON.</h3><p>Kiểm tra cú pháp, làm đẹp dữ liệu và trích đúng phần cần xem bằng JSONPath.</p></div>
         <a class="window" href="assets/formatter.jpg" aria-label="Mở ảnh JSON Formatter kích thước đầy đủ"><img src="assets/formatter.jpg" width="1960" height="1100" alt="Rtool hiển thị JSON nguồn và truy vấn JSONPath bên trái, kết quả đã định dạng bên phải" fetchpriority="high"></a>
@@ -40,16 +43,98 @@
         <a class="window" href="assets/exif.jpg" aria-label="Mở ảnh công cụ xóa EXIF kích thước đầy đủ"><img src="assets/exif.jpg" width="1800" height="1280" alt="Danh sách ảnh có thumbnail bên trái, ảnh xem trước và metadata bên phải" loading="lazy"></a>
       </article>
     </section>
-    <section class="more" aria-labelledby="more-title">
-      <h2 id="more-title">Những công cụ khác, cùng một chỗ.</h2>
-      <div class="tools">
-        <article><p class="glyph" aria-hidden="true">▤</p><h3>Xem trước</h3><p>Đọc Markdown và xem HTML ngay cạnh mã nguồn.</p></article>
-        <article><p class="glyph" aria-hidden="true">⇄</p><h3>Chuyển đổi</h3><p>Đổi giữa JSON, YAML, CSV và các hệ cơ số.</p></article>
-        <article><p class="glyph" aria-hidden="true">#</p><h3>Tạo &amp; mã hóa</h3><p>Tạo QR, UUID, chuỗi ngẫu nhiên hoặc mã hóa Base64.</p></article>
-        <article><p class="glyph" aria-hidden="true">&gt;_</p><h3>Terminal</h3><p>Dùng <code>rtool-cli</code> đi kèm ứng dụng để xử lý từ dòng lệnh.</p></article>
+    <section class="wrap catalog" id="tools" aria-labelledby="tools-title">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow">Danh mục · Rtool v1.0</p>
+          <h2 id="tools-title">Tất cả 48 công cụ.</h2>
+          <p>Chọn một công cụ để mở trong Rtool nếu bạn đã cài app.</p>
+        </div>
+        <div class="tool-search" hidden>
+          <label for="tool-query">Tìm công cụ</label>
+          <input id="tool-query" type="search" placeholder="Ví dụ: JSON, QR, EXIF" autocomplete="off" aria-controls="tool-groups">
+          <p id="tool-count" role="status" aria-live="polite"></p>
+        </div>
       </div>
+      <div id="tool-groups">
+        <section class="tool-group" aria-labelledby="format-title">
+          <header><p class="eyebrow">01 · Format &amp; Validate</p><h3 id="format-title">Định dạng &amp; kiểm tra</h3></header>
+          <ul>
+            <li><a href="rtool://jsonformatter">JSON Format/Validate</a></li>
+            <li><a href="rtool://htmlformatter">HTML Beautify/Minify</a></li>
+            <li><a href="rtool://cssformatter">CSS Beautify/Minify</a></li>
+            <li><a href="rtool://jsformatter">JS Beautify/Minify</a></li>
+            <li><a href="rtool://erbformatter">ERB Beautify/Minify</a></li>
+            <li><a href="rtool://lessformatter">LESS Beautify/Minify</a></li>
+            <li><a href="rtool://scssformatter">SCSS Beautify/Minify</a></li>
+            <li><a href="rtool://xmlformatter">XML Beautify/Minify</a></li>
+            <li><a href="rtool://sqlformatter">SQL Formatter</a></li>
+            <li><a href="rtool://linesortdedupe">Line Sort/Dedupe</a></li>
+          </ul>
+        </section>
+        <section class="tool-group" aria-labelledby="convert-title">
+          <header><p class="eyebrow">02 · Convert Data</p><h3 id="convert-title">Chuyển đổi dữ liệu</h3></header>
+          <ul>
+            <li><a href="rtool://querystringparser">URL Parser</a></li>
+            <li><a href="rtool://yaml2json">YAML to JSON</a></li>
+            <li><a href="rtool://json2yaml">JSON to YAML</a></li>
+            <li data-keywords="hệ cơ số nhị phân thập phân"><a href="rtool://numberbase">Number Base Converter</a></li>
+            <li><a href="rtool://json2csv">JSON to CSV</a></li>
+            <li><a href="rtool://csv2json">CSV to JSON</a></li>
+            <li><a href="rtool://html2jsx">HTML to JSX</a></li>
+            <li><a href="rtool://stringcaseconverter">String Case Converter</a></li>
+            <li><a href="rtool://php2json">PHP to JSON</a></li>
+            <li><a href="rtool://json2php">JSON to PHP</a></li>
+            <li><a href="rtool://phpserializer">PHP Serializer</a></li>
+            <li><a href="rtool://phpunserializer">PHP Unserializer</a></li>
+            <li><a href="rtool://svg2css">SVG to CSS</a></li>
+            <li><a href="rtool://curl2code">cURL to Code</a></li>
+            <li><a href="rtool://quicktype">JSON to Code</a></li>
+            <li><a href="rtool://hex2ascii">Hex to ASCII</a></li>
+            <li><a href="rtool://ascii2hex">ASCII to Hex</a></li>
+          </ul>
+        </section>
+        <section class="tool-group" aria-labelledby="inspect-title">
+          <header><p class="eyebrow">03 · Inspect &amp; Preview</p><h3 id="inspect-title">Phân tích &amp; xem trước</h3></header>
+          <ul>
+            <li><a href="rtool://unixtime">Unix Time Converter</a></li>
+            <li><a href="rtool://jwt">JWT Debugger</a></li>
+            <li><a href="rtool://regextester">RegExp Tester</a></li>
+            <li><a href="rtool://htmlpreview">HTML Preview</a></li>
+            <li data-keywords="so sánh văn bản"><a href="rtool://textdiff">Code &amp; Text Diff</a></li>
+            <li><a href="rtool://stringinspect">String Inspector</a></li>
+            <li><a href="rtool://markdownpreview">Markdown Preview</a></li>
+            <li><a href="rtool://cronparser">Cron Job Parser</a></li>
+            <li><a href="rtool://colortools">Color Converter</a></li>
+            <li><a href="rtool://certdecoder">Certificate Decoder (X.509)</a></li>
+            <li data-keywords="xóa metadata gps ảnh folder batch"><a href="rtool://removeexif">Remove Image EXIF</a></li>
+          </ul>
+        </section>
+        <section class="tool-group" aria-labelledby="generate-title">
+          <header><p class="eyebrow">04 · Generate</p><h3 id="generate-title">Tạo nội dung</h3></header>
+          <ul>
+            <li><a href="rtool://uuidtool">UUID/ULID Generate/Decode</a></li>
+            <li><a href="rtool://loremipsum">Lorem Ipsum Generator</a></li>
+            <li><a href="rtool://qrcode">QR Code Reader/Generator</a></li>
+            <li><a href="rtool://hashing">Hash Generator</a></li>
+            <li data-keywords="mật khẩu password passphrase pin"><a href="rtool://randomstringgenerator">Random String Generator</a></li>
+          </ul>
+        </section>
+        <section class="tool-group" aria-labelledby="encode-title">
+          <header><p class="eyebrow">05 · Encode &amp; Decode</p><h3 id="encode-title">Mã hóa &amp; giải mã</h3></header>
+          <ul>
+            <li><a href="rtool://base64encode">Base64 String Encode/Decode</a></li>
+            <li><a href="rtool://base64image">Base64 Image Encode/Decode</a></li>
+            <li><a href="rtool://urlencode">URL Encode/Decode</a></li>
+            <li><a href="rtool://htmlencode">HTML Entity Encode/Decode</a></li>
+            <li><a href="rtool://backslash">Backslash Escape/Unescape</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="empty-tools" hidden>Không tìm thấy công cụ nào. Thử một từ khóa khác.</p>
+      <p class="cli-note">Dùng Terminal? <code>rtool-cli list</code> liệt kê toàn bộ công cụ từ dòng lệnh.</p>
     </section>
-    <section class="download" id="download" aria-labelledby="download-title">
+    <section class="wrap download" id="download" aria-labelledby="download-title">
       <img src="assets/rtool.png" width="62" height="62" alt="" loading="lazy">
       <h2 id="download-title">Tải Rtool cho Mac.</h2>
       <p>Phiên bản 1.0.0 · macOS 14 trở lên · Apple Silicon</p>
