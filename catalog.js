@@ -9,7 +9,6 @@ const categoryLabel = viewer.querySelector('#viewer-category');
 const position = viewer.querySelector('#viewer-position');
 const previous = viewer.querySelector('#previous-tool');
 const next = viewer.querySelector('#next-tool');
-const original = viewer.querySelector('#viewer-original');
 const openApp = viewer.querySelector('#viewer-open');
 
 function normalize(text) {
@@ -75,7 +74,6 @@ function showImage(index) {
   categoryLabel.textContent = tool.category;
   shot.alt = `Ảnh chụp giao diện ${tool.name} trong RTool`;
   shot.src = tool.image;
-  original.href = tool.image;
   openApp.href = tool.app;
   position.textContent = `${index + 1} / ${previewTools.length}`;
   previous.setAttribute('aria-disabled', index === 0);
@@ -121,8 +119,7 @@ const controls = document.querySelector('.showcase-controls');
 const prevCard = controls.querySelector('#previous-feature');
 const nextCard = controls.querySelector('#next-feature');
 const play = controls.querySelector('#play-feature');
-const jump = controls.querySelector('#feature-jump');
-const counter = controls.querySelector('#feature-position');
+const dotsContainer = controls.querySelector('.rail-dots');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const dwell = 5000;
 
@@ -131,7 +128,6 @@ const toolsById = new Map(allTools.map(tool => [tool.id, tool]));
 const slideTools = [...leads.keys()].map(id => toolsById.get(id)).concat(allTools.filter(({ id }) => !leads.has(id)));
 const themes = ['ice', 'lilac', 'sky', 'mint', 'sand'];
 const cards = slideTools.map((tool, index) => {
-  jump.add(new Option(`${index + 1}. ${tool.name}`, index));
   if (leads.has(tool.id)) return leads.get(tool.id);
 
   const card = document.createElement('article');
@@ -164,6 +160,14 @@ const windows = cards.map(card => card.querySelector('.window'));
 windows.forEach((link, index) => bindPreview(link, slideTools[index], () => slideTools));
 
 const slideCount = cards.length;
+const dots = Array.from({ length: Math.min(5, slideCount) }, () => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-controls', rail.id);
+  dot.addEventListener('click', () => scrollToCard(Number(dot.value)));
+  return dot;
+});
+dotsContainer.append(...dots);
 // A copy of the beginning lets the last slide roll forward without crossing the whole rail.
 const [loopStart, loopPeek] = cards.slice(0, 2).map(card => {
   const copy = card.cloneNode(true);
@@ -188,13 +192,12 @@ function scheduleAutoplay() {
   clearTimeout(autoplayTimer);
   if (!playing || reducedMotion.matches || !inView || document.hidden || hovering || contact !== null ||
       destination !== null || settleTimer !== undefined || viewer.open ||
-      rail.contains(document.activeElement) || document.activeElement === jump) return;
+      rail.contains(document.activeElement) || dotsContainer.contains(document.activeElement)) return;
   autoplayTimer = setTimeout(() => scrollToCard(activeCard + 1), dwell);
 }
 
 function scrollToCard(index) {
   if (index < 0 || index > slideCount) return;
-  const from = destination ?? activeCard;
   const card = cards[index] ?? loopStart;
   const left = card.offsetLeft - cards[0].offsetLeft;
   clearTimeout(autoplayTimer);
@@ -203,8 +206,7 @@ function scrollToCard(index) {
     return;
   }
   destination = index;
-  const neighboring = Math.abs(index - from) <= 1;
-  rail.scrollTo({ left, behavior: neighboring && !reducedMotion.matches ? 'smooth' : 'instant' });
+  rail.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 }
 
 function syncRail() {
@@ -216,8 +218,25 @@ function syncRail() {
   else windows.forEach(link => { link.tabIndex = -1; });
   activeCard = index;
   windows[index].tabIndex = 0;
-  counter.textContent = `${index + 1} / ${slideCount}`;
+  syncDots(index);
   prevCard.setAttribute('aria-disabled', index === 0);
+}
+
+function syncDots(index) {
+  const focused = document.activeElement;
+  const focusedSlide = dots.includes(focused) ? Number(focused.value) : -1;
+  const start = Math.max(0, Math.min(index - Math.floor(dots.length / 2), slideCount - dots.length));
+  dots.forEach((dot, slot) => {
+    const slide = start + slot;
+    dot.value = slide;
+    dot.setAttribute('aria-label', `${slide + 1}: ${slideTools[slide].name}`);
+    dot.setAttribute('aria-current', slide === index);
+    dot.classList.toggle('is-edge', (slot === 0 && start > 0) ||
+      (slot === dots.length - 1 && slide < slideCount - 1));
+  });
+  if (focusedSlide >= start && focusedSlide < start + dots.length && dots[focusedSlide - start] !== focused) {
+    dots[focusedSlide - start].focus({ preventScroll: true });
+  }
 }
 
 function settleRail() {
@@ -229,7 +248,6 @@ function settleRail() {
     rail.scrollTo({ left: 0, behavior: 'instant' });
   }
   syncRail();
-  jump.selectedIndex = activeCard;
   scheduleAutoplay();
 }
 
@@ -252,9 +270,6 @@ function finishContact(event) {
 
 prevCard.addEventListener('click', () => step(-1));
 nextCard.addEventListener('click', () => step(1));
-jump.addEventListener('change', () => scrollToCard(Number(jump.value)));
-jump.addEventListener('focus', scheduleAutoplay);
-jump.addEventListener('blur', scheduleAutoplay);
 play.addEventListener('click', () => {
   playing = !playing;
   syncPlayButton();
@@ -265,22 +280,24 @@ rail.addEventListener('scroll', () => {
   syncRail();
   settleTimer = setTimeout(settleRail, 140);
 }, { passive: true });
-rail.addEventListener('pointerenter', event => {
-  hovering = event.pointerType === 'mouse';
-  scheduleAutoplay();
-});
-rail.addEventListener('pointerleave', () => {
-  hovering = false;
-  scheduleAutoplay();
-});
+for (const region of [rail, dotsContainer]) {
+  region.addEventListener('pointerenter', event => {
+    hovering = event.pointerType === 'mouse';
+    scheduleAutoplay();
+  });
+  region.addEventListener('pointerleave', () => {
+    hovering = false;
+    scheduleAutoplay();
+  });
+  region.addEventListener('focusin', scheduleAutoplay);
+  region.addEventListener('focusout', () => queueMicrotask(scheduleAutoplay));
+}
 rail.addEventListener('pointerdown', event => {
   contact = event.pointerId;
   scheduleAutoplay();
 });
 window.addEventListener('pointerup', finishContact);
 window.addEventListener('pointercancel', finishContact);
-rail.addEventListener('focusin', scheduleAutoplay);
-rail.addEventListener('focusout', () => queueMicrotask(scheduleAutoplay));
 rail.addEventListener('keydown', event => {
   if (event.target !== rail || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'Tab' && destination !== null) {
@@ -302,6 +319,5 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: .25 }).observe(rail);
 
 syncRail();
-jump.selectedIndex = activeCard;
 syncPlayButton();
 controls.hidden = false;

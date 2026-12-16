@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f7f7f7">
   <title>RTool — Bộ công cụ cho developer trên Mac</title>
   <link rel="icon" href="assets/rtool.png">
-  <link rel="stylesheet" href="site.css?v=3">
-  <script src="catalog.js?v=3" defer></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script src="catalog.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -70,10 +70,7 @@
       </div>
       <div class="showcase-controls" hidden>
         <button type="button" class="rail-step" id="previous-feature" aria-controls="showcase-rail" aria-label="Ảnh trước">←</button>
-        <label class="rail-jump">
-          <span class="rail-position" aria-hidden="true"><span id="feature-position"></span><span>⌄</span></span>
-          <select id="feature-jump" aria-label="Chọn công cụ trong dải ảnh" aria-controls="showcase-rail"></select>
-        </label>
+        <div class="rail-dots" role="group" aria-label="Chọn ảnh gần slide đang xem"></div>
         <button type="button" class="rail-step" id="next-feature" aria-controls="showcase-rail" aria-label="Ảnh tiếp theo">→</button>
         <button type="button" class="rail-step rail-play" id="play-feature" aria-controls="showcase-rail" aria-label="Tạm dừng tự chuyển ảnh">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
@@ -81,6 +78,25 @@
             <path class="play-icon" d="M5 3l8 5-8 5z"/>
           </svg>
         </button>
+      </div>
+    </section>
+    <section class="wrap large-files" id="large-files" aria-labelledby="large-files-title">
+      <h2 id="large-files-title">Xử lý file dung lượng lớn.</h2>
+      <p>Mở file từ ổ đĩa thay vì dán cả nội dung vào trình soạn thảo. RTool xử lý trên máy và có thể lưu kết quả ra file riêng.</p>
+      <div class="file-workflows">
+        <article>
+          <svg class="icon" aria-hidden="true"><use href="#icon-preview"/></svg>
+          <h3>Trong ứng dụng</h3>
+          <p>Chọn công cụ, bấm nút thư mục để mở file. Tắt <strong>Live</strong> nếu không muốn chạy lại sau mỗi lần sửa; bấm <strong>Run</strong> khi cần, rồi lưu kết quả từ khung Output.</p>
+        </article>
+        <article>
+          <svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>
+          <h3>Trong Terminal</h3>
+          <p>Nếu <code>rtool-cli</code> đã có trong PATH, lệnh này định dạng JSON và ghi thẳng kết quả ra file:</p>
+          <pre><code>rtool-cli run jsonformatter \
+  --file input.json \
+  --output formatted.json &gt; /dev/null</code></pre>
+        </article>
       </div>
     </section>
     <section class="wrap catalog" id="tools" aria-labelledby="tools-title">
@@ -196,10 +212,7 @@
           <span id="viewer-position" aria-live="polite"></span>
           <button class="viewer-control" type="button" id="next-tool" aria-label="Công cụ tiếp theo">→</button>
         </div>
-        <div class="viewer-links">
-          <a class="viewer-control" id="viewer-original" target="_blank" rel="noopener">Ảnh gốc ↗</a>
-          <a class="viewer-control" id="viewer-open">Mở trong RTool ↗</a>
-        </div>
+        <a class="viewer-control" id="viewer-open">Mở trong RTool ↗</a>
       </div>
     </dialog>
     <section class="wrap download" id="download" aria-labelledby="download-title">
