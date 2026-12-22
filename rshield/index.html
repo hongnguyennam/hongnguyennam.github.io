@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RShield — A firewall for your Mac</title>
+  <meta name="description" content="RShield is a native macOS firewall. See which apps connect, where they connect to, and allow or block each one.">
+  <meta name="theme-color" content="#f7f7f7">
+  <meta property="og:title" content="RShield — A firewall for your Mac">
+  <meta property="og:description" content="RShield is a native macOS firewall. See which apps connect, where they connect to, and allow or block each one.">
+  <meta property="og:image" content="https://hongnguyennam.github.io/rshield/assets/activity.webp">
+  <link rel="canonical" href="https://hongnguyennam.github.io/rshield/">
+  <link rel="alternate" hreflang="en" href="https://hongnguyennam.github.io/rshield/">
+  <link rel="alternate" hreflang="vi" href="https://hongnguyennam.github.io/rshield/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://hongnguyennam.github.io/rshield/">
+  <link rel="icon" href="assets/rshield.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3c2.500 1.800 5 2.900 8 3.400v5c0 4.600-3 7.700-8 9.600-5-1.900-8-5-8-9.600v-5c3-.5 5.500-1.600 8-3.400z"/></symbol>
+    <symbol id="icon-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M2 20h20"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></symbol>
+    <symbol id="icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.200 1-1.200 1.900M12 16.800v.1"/></symbol>
+    <symbol id="icon-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.700 5.700 12.600 12.600"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><img src="assets/rshield.png" width="26" height="26" alt="">RShield</a>
+      <nav aria-label="Main">
+        <a class="optional" href="#explore">Explore</a><a class="optional" href="#modes">Modes</a><a class="optional" href="#rules">Rules</a><a href="#questions">FAQ</a><a href="#availability">Availability</a>
+        <details class="language">
+          <summary aria-label="Language: English"><img src="assets/flags/gb.svg" width="21" height="14" alt=""><span>English</span></summary>
+          <ul>
+            <li><a href="./" hreflang="en" lang="en" aria-current="true"><img src="assets/flags/gb.svg" width="21" height="14" alt="">English</a></li>
+            <li><a href="vi/" hreflang="vi" lang="vi"><img src="assets/flags/vn.svg" width="21" height="14" alt="">Tiếng Việt</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <img class="app-icon" src="assets/rshield.png" width="88" height="88" alt="">
+        <h1 id="title">See what your Mac connects to. Decide what gets through.</h1>
+        <p class="lead">RShield is a native macOS firewall that lists each app&#x27;s connections and lets you allow or block them.</p>
+        <div class="actions"><a class="button" href="#explore">Explore RShield</a><a class="button quiet" href="#availability">Availability</a></div>
+        <ul class="facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span><strong>Stays on your Mac</strong><small>No account. Connection history is stored locally.</small></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Built on Apple&#x27;s Network Extension</strong><small>No proxy settings to change.</small></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-mac"/></svg><span><strong>macOS 15 or later</strong><small>Apple silicon</small></span></li>
+        </ul>
+      </div>
+      <figure>
+        <div class="window"><img src="assets/approvals.webp" width="1040" height="1320" alt="RShield approval panel: Terminal is waiting to connect to two destinations, with Block this app and Allow this app buttons" fetchpriority="high"></div>
+        <figcaption>Screenshots on this page use sample data.</figcaption>
+      </figure>
+    </section>
+    <section class="section showcase" id="explore" aria-labelledby="explore-title">
+      <h2 class="wrap" id="explore-title">Explore RShield.</h2>
+      <div class="rail" id="rail" tabindex="0" role="region" aria-label="RShield screenshots">
+        <article class="feature ice">
+          <div class="feature-copy"><h3>Every connection, grouped by app.</h3><p>Open an app to see its domains and IP addresses, with recent bandwidth alongside.</p></div>
+          <div class="window"><img src="assets/activity.webp" width="1920" height="1200" alt="Activity window: a list of apps with bandwidth charts and connection status, with Safari expanded to show its domains"></div>
+        </article>
+        <article class="feature sky">
+          <div class="feature-copy"><h3>See where your traffic goes.</h3><p>Pick an app to trace its destinations by country. Lookups use a database stored on your Mac.</p></div>
+          <div class="window"><img src="assets/map.webp" width="1920" height="1200" alt="Map window: apps on the left, routes from this Mac to nine countries on the right" loading="lazy"></div>
+        </article>
+        <article class="feature mint">
+          <div class="feature-copy"><h3>Find out what is using your bandwidth.</h3><p>Bytes sent and received over time, plus the destinations that move the most data.</p></div>
+          <div class="window"><img src="assets/bandwidth.webp" width="1920" height="1200" alt="Bandwidth window: totals, a transfer history chart and top destinations" loading="lazy"></div>
+        </article>
+        <article class="feature lilac">
+          <div class="feature-copy"><h3>Rules you can read at a glance.</h3><p>Allow, block or require approval by app, domain, wildcard or IP address.</p></div>
+          <div class="window"><img src="assets/rules.webp" width="1920" height="1200" alt="Rules window: manual rules for apps, domains and an IP address, each with a switch" loading="lazy"></div>
+        </article>
+        <article class="feature sand">
+          <div class="feature-copy"><h3>Add a blocklist in a few clicks.</h3><p>Choose from HaGeZi, AdAway, 1Hosts and KADhosts, or add your own HTTPS list.</p></div>
+          <div class="window"><img src="assets/blocklists.webp" width="1920" height="1200" alt="Blocklists window: four installed lists with entry counts and update times" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="controls" hidden>
+        <button class="step" type="button" aria-controls="rail" aria-label="Previous screenshot">←</button>
+        <span class="position" aria-live="polite"></span>
+        <button class="step" type="button" aria-controls="rail" aria-label="Next screenshot">→</button>
+      </div>
+    </section>
+    <section class="wrap section" id="modes" aria-labelledby="modes-title">
+      <h2 id="modes-title">Three modes. One switch.</h2>
+      <p class="lead">Choose what happens when no rule covers a connection.</p>
+      <ul class="modes">
+        <li class="card allow"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><h3>Allow All</h3><p>Everything connects, except what your rules and blocklists stop. A good place to start.</p></li>
+        <li class="card ask"><svg class="icon" aria-hidden="true"><use href="#icon-question"/></svg><h3>Require Approval</h3><p>New apps wait until you decide. RShield remembers the answer for signed apps.</p></li>
+        <li class="card block"><svg class="icon" aria-hidden="true"><use href="#icon-ban"/></svg><h3>Block All</h3><p>Nothing connects unless you allow it. Set up your Allow List first.</p></li>
+      </ul>
+    </section>
+    <section class="wrap section" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">As broad or as specific as you need.</h2>
+      <p class="lead">Right-click a connection in Activity to make a rule, or write one yourself.</p>
+      <ul class="rules-grid">
+        <li class="card"><h3>By app</h3><p>Signed apps are matched by their developer signature, so moving or updating an app doesn&#x27;t break the rule.</p><code>Music · Allow</code></li>
+        <li class="card"><h3>By domain</h3><p>Block one site, or every subdomain beneath it.</p><code>*.ads.example · Block</code></li>
+        <li class="card"><h3>By IP address</h3><p>Works with both IPv4 and IPv6.</p><code>192.0.2.45 · Block</code></li>
+        <li class="card"><h3>By time of day</h3><p>Give an app connection hours. Outside them, RShield blocks it, even in Allow All.</p><code>07:00–18:00 daily</code></li>
+      </ul>
+    </section>
+    <section class="wrap section terminal" aria-labelledby="terminal-title">
+      <div>
+        <h2 id="terminal-title">Works from Terminal and AI assistants.</h2>
+        <p class="lead">Read activity, change modes and manage rules with the <code>rproxy</code> command, or connect an assistant over MCP. Automation is off until you turn it on, and every change needs explicit confirmation.</p>
+      </div>
+      <pre><code><span class="c"># What was blocked in the last hour?</span>
+rproxy activity --status blocked --range 3600
+
+<span class="c"># Block every subdomain of a site</span>
+rproxy rule-add --kind wildcard --action block \
+  --value '*.example.com' --confirm
+
+<span class="c"># Serve MCP tools over stdio</span>
+rproxy mcp</code></pre>
+    </section>
+    <section class="wrap section availability" id="availability" aria-labelledby="availability-title">
+      <img src="assets/rshield.png" width="64" height="64" alt="" loading="lazy">
+      <h2 id="availability-title">Not available to download yet.</h2>
+      <p class="lead">RShield 1.0.0 is in private testing on macOS 15 or later with Apple silicon.</p>
+      <p class="small">A public download needs a version signed for distribution and notarized by Apple. This page will link to it when it&#x27;s ready.</p>
+    </section>
+    <section class="wrap section" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Frequently asked questions</h2>
+      <div class="question-list">
+        <details><summary>Does RShield read the contents of my traffic?</summary><p>No. It records metadata: the app, destination, time and bytes transferred. To name a destination, it may read the server name in the opening TLS or QUIC handshake, or in the app&#x27;s own DNS replies. It doesn&#x27;t decrypt HTTPS.</p></details>
+        <details><summary>Does RShield send my activity anywhere?</summary><p>No. Connection history and rules stay on your Mac. RShield goes online to download the blocklists you choose and, if you want the map, the DB-IP country database.</p></details>
+        <details><summary>What happens to connections waiting for approval?</summary><p>They&#x27;re paused briefly. If you don&#x27;t answer in time, RShield blocks them and the app can try again.</p></details>
+        <details><summary>Can it run alongside another firewall or content filter?</summary><p>RShield won&#x27;t replace another app&#x27;s content filter. If you already use one, try RShield on a separate test Mac.</p></details>
+        <details><summary>Why do some connections show only an IP address?</summary><p>macOS doesn&#x27;t always provide a hostname, and some browsers encrypt it. When there&#x27;s no reliable name, RShield shows the IP address.</p></details>
+        <details><summary>What if I want to turn it off?</summary><p>Go to Settings → Network Filter and choose Turn Off. Your rules are kept for next time.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Map: Natural Earth. IP geolocation by <a href="https://db-ip.com/">DB-IP</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span>
+    <a href="#main">Back to top</a>
+  </footer>
+</body>
+</html>
