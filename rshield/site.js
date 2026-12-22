@@ -17,6 +17,8 @@ let current = 0;
 
 function update() {
   const pitch = cards[1].offsetLeft - cards[0].offsetLeft;
+  // Cards only sit side by side once the stylesheet has loaded.
+  if (pitch <= 0) return;
   current = Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / pitch)));
   previous.disabled = current === 0;
   next.disabled = current === cards.length - 1;
@@ -30,6 +32,5 @@ function show(index) {
 previous.addEventListener('click', () => show(current - 1));
 next.addEventListener('click', () => show(current + 1));
 rail.addEventListener('scroll', update, { passive: true });
-addEventListener('resize', update);
+new ResizeObserver(update).observe(rail);
 controls.hidden = false;
-update();
