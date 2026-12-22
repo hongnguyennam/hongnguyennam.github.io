@@ -88,10 +88,13 @@ figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; text-align:
 .terminal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
 .terminal pre { margin: 0; padding: 22px; border-radius: var(--radius); background: #111c3c; color: #dcebf5; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .terminal pre .c { color: #8ce9dd; }
-.availability { padding: clamp(36px, 6vw, 70px) 20px; border-radius: var(--radius); background: #eceef1; text-align: center; }
-.availability img { margin: 0 auto 14px; }
-.availability .lead { margin-inline: auto; }
-.availability .small { max-width: 58ch; margin: 14px auto 0; color: var(--muted); font-size: 13px; text-wrap: pretty; }
+.download { padding: clamp(36px, 6vw, 70px) 20px; border-radius: var(--radius); background: #eceef1; text-align: center; }
+.download img { margin: 0 auto 14px; }
+.download .lead { margin: 10px auto 18px; }
+.install { max-width: 58ch; margin: 28px auto 0; padding: 22px 0 0 22px; border-top: 1px solid #d8dbe0; text-align: left; color: var(--muted); font-size: 15px; }
+.install li + li { margin-top: 8px; }
+.install strong { color: var(--ink); font-weight: 600; }
+.download .small { max-width: 58ch; margin: 14px auto 0; color: var(--muted); font-size: 13px; text-wrap: pretty; }
 .question-list { margin-top: 20px; border-top: 1px solid var(--line); }
 .question-list details { border-bottom: 1px solid var(--line); }
 .question-list summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding-block: 12px; font-weight: 600; cursor: pointer; list-style: none; }

@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="vi" href="https://hongnguyennam.github.io/rshield/vi/">
   <link rel="alternate" hreflang="x-default" href="https://hongnguyennam.github.io/rshield/">
   <link rel="icon" href="../assets/rshield.png">
-  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../site.css?v=2">
   <script src="../site.js?v=2" defer></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
     <div class="wrap nav">
       <a class="brand" href="./"><img src="../assets/rshield.png" width="26" height="26" alt="">RShield</a>
       <nav aria-label="Điều hướng">
-        <a class="optional" href="#explore">Khám phá</a><a class="optional" href="#modes">Chế độ</a><a class="optional" href="#rules">Luật</a><a href="#questions">Hỏi đáp</a><a href="#availability">Phát hành</a>
+        <a class="optional" href="#explore">Khám phá</a><a class="optional" href="#modes">Chế độ</a><a class="optional" href="#rules">Luật</a><a href="#questions">Hỏi đáp</a><a href="#download">Tải về</a>
         <details class="language">
           <summary aria-label="Ngôn ngữ: Tiếng Việt"><img src="../assets/flags/vn.svg" width="21" height="14" alt=""><span>Tiếng Việt</span></summary>
           <ul>
@@ -48,7 +48,7 @@
         <img class="app-icon" src="../assets/rshield.png" width="88" height="88" alt="">
         <h1 id="title">Biết Mac đang kết nối tới đâu. Bạn quyết định cho qua hay chặn.</h1>
         <p class="lead">RShield là tường lửa native cho macOS, liệt kê kết nối của từng app để bạn cho phép hoặc chặn.</p>
-        <div class="actions"><a class="button" href="#explore">Khám phá RShield</a><a class="button quiet" href="#availability">Tình trạng phát hành</a></div>
+        <div class="actions"><a class="button" href="#download">Tải cho Mac</a><a class="button quiet" href="#explore">Khám phá RShield</a></div>
         <ul class="facts">
           <li><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span><strong>Dữ liệu ở lại trên máy</strong><small>Không cần tài khoản. Lịch sử kết nối lưu ngay trên Mac.</small></span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Dùng Network Extension của Apple</strong><small>Không phải chỉnh cài đặt proxy.</small></span></li>
@@ -112,7 +112,7 @@
     <section class="wrap section terminal" aria-labelledby="terminal-title">
       <div>
         <h2 id="terminal-title">Dùng được từ Terminal và trợ lý AI.</h2>
-        <p class="lead">Xem hoạt động, đổi chế độ, quản lý luật bằng lệnh <code>rproxy</code>, hoặc kết nối trợ lý AI qua MCP. Tính năng này tắt sẵn cho tới khi bạn bật, và mọi thay đổi đều cần xác nhận rõ ràng.</p>
+        <p class="lead">Xem hoạt động, đổi chế độ, quản lý luật bằng lệnh <code>rproxy</code>, hoặc kết nối trợ lý AI qua MCP. Tính năng này tắt sẵn cho tới khi bạn bật, và mọi thay đổi đều cần xác nhận rõ ràng. Lệnh nằm sẵn trong app, ở thư mục <code>Contents/Helpers</code>.</p>
       </div>
       <pre><code><span class="c"># Một giờ qua đã chặn những gì?</span>
 rproxy activity --status blocked --range 3600
@@ -124,11 +124,17 @@ rproxy rule-add --kind wildcard --action block \
 <span class="c"># Chạy MCP qua stdio</span>
 rproxy mcp</code></pre>
     </section>
-    <section class="wrap section availability" id="availability" aria-labelledby="availability-title">
+    <section class="wrap section download" id="download" aria-labelledby="download-title">
       <img src="../assets/rshield.png" width="64" height="64" alt="" loading="lazy">
-      <h2 id="availability-title">Chưa có bản tải công khai.</h2>
-      <p class="lead">RShield 1.0.0 đang thử nghiệm nội bộ trên macOS 15 trở lên, máy Apple silicon.</p>
-      <p class="small">Để phát hành công khai, app cần được ký để phân phối và được Apple notarize. Khi có bản tải, đường dẫn sẽ nằm ở đây.</p>
+      <h2 id="download-title">Tải RShield cho Mac.</h2>
+      <p class="lead">Phiên bản 1.0.0 · macOS 15 trở lên · Apple silicon · 6,3 MB</p>
+      <a class="button" href="../downloads/RShield-1.0.0-macOS-arm64.zip" download>Tải cho Mac</a>
+      <p class="small">App được ký bằng Developer ID và đã qua kiểm tra notarize của Apple. Không cần tài khoản.</p>
+      <ol class="install">
+        <li>Giải nén file vừa tải rồi chuyển RShield vào thư mục Applications.</li>
+        <li>Mở RShield và chọn <strong>Enable Filter</strong>.</li>
+        <li>Làm theo hướng dẫn của macOS: bật RProxy trong <strong>System Settings → General → Login Items &amp; Extensions → Network Extensions</strong>, rồi cho phép lọc nội dung mạng.</li>
+      </ol>
     </section>
     <section class="wrap section" id="questions" aria-labelledby="questions-title">
       <h2 id="questions-title">Câu hỏi thường gặp</h2>

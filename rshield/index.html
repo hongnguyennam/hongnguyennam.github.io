@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="vi" href="https://hongnguyennam.github.io/rshield/vi/">
   <link rel="alternate" hreflang="x-default" href="https://hongnguyennam.github.io/rshield/">
   <link rel="icon" href="assets/rshield.png">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
     <div class="wrap nav">
       <a class="brand" href="./"><img src="assets/rshield.png" width="26" height="26" alt="">RShield</a>
       <nav aria-label="Main">
-        <a class="optional" href="#explore">Explore</a><a class="optional" href="#modes">Modes</a><a class="optional" href="#rules">Rules</a><a href="#questions">FAQ</a><a href="#availability">Availability</a>
+        <a class="optional" href="#explore">Explore</a><a class="optional" href="#modes">Modes</a><a class="optional" href="#rules">Rules</a><a href="#questions">FAQ</a><a href="#download">Download</a>
         <details class="language">
           <summary aria-label="Language: English"><img src="assets/flags/gb.svg" width="21" height="14" alt=""><span>English</span></summary>
           <ul>
@@ -48,7 +48,7 @@
         <img class="app-icon" src="assets/rshield.png" width="88" height="88" alt="">
         <h1 id="title">See what your Mac connects to. Decide what gets through.</h1>
         <p class="lead">RShield is a native macOS firewall that lists each app&#x27;s connections and lets you allow or block them.</p>
-        <div class="actions"><a class="button" href="#explore">Explore RShield</a><a class="button quiet" href="#availability">Availability</a></div>
+        <div class="actions"><a class="button" href="#download">Download for Mac</a><a class="button quiet" href="#explore">Explore RShield</a></div>
         <ul class="facts">
           <li><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span><strong>Stays on your Mac</strong><small>No account. Connection history is stored locally.</small></span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Built on Apple&#x27;s Network Extension</strong><small>No proxy settings to change.</small></span></li>
@@ -112,7 +112,7 @@
     <section class="wrap section terminal" aria-labelledby="terminal-title">
       <div>
         <h2 id="terminal-title">Works from Terminal and AI assistants.</h2>
-        <p class="lead">Read activity, change modes and manage rules with the <code>rproxy</code> command, or connect an assistant over MCP. Automation is off until you turn it on, and every change needs explicit confirmation.</p>
+        <p class="lead">Read activity, change modes and manage rules with the <code>rproxy</code> command, or connect an assistant over MCP. Automation is off until you turn it on, and every change needs explicit confirmation. You'll find the command inside the app, in <code>Contents/Helpers</code>.</p>
       </div>
       <pre><code><span class="c"># What was blocked in the last hour?</span>
 rproxy activity --status blocked --range 3600
@@ -124,11 +124,17 @@ rproxy rule-add --kind wildcard --action block \
 <span class="c"># Serve MCP tools over stdio</span>
 rproxy mcp</code></pre>
     </section>
-    <section class="wrap section availability" id="availability" aria-labelledby="availability-title">
+    <section class="wrap section download" id="download" aria-labelledby="download-title">
       <img src="assets/rshield.png" width="64" height="64" alt="" loading="lazy">
-      <h2 id="availability-title">Not available to download yet.</h2>
-      <p class="lead">RShield 1.0.0 is in private testing on macOS 15 or later with Apple silicon.</p>
-      <p class="small">A public download needs a version signed for distribution and notarized by Apple. This page will link to it when it&#x27;s ready.</p>
+      <h2 id="download-title">Download RShield for Mac.</h2>
+      <p class="lead">Version 1.0.0 · macOS 15 or later · Apple silicon · 6.3 MB</p>
+      <a class="button" href="downloads/RShield-1.0.0-macOS-arm64.zip" download>Download for Mac</a>
+      <p class="small">Signed with a Developer ID and notarized by Apple. No account needed.</p>
+      <ol class="install">
+        <li>Unzip the download and move RShield to your Applications folder.</li>
+        <li>Open RShield and choose <strong>Enable Filter</strong>.</li>
+        <li>Follow the macOS prompts: turn on RProxy in <strong>System Settings → General → Login Items &amp; Extensions → Network Extensions</strong>, then allow it to filter network content.</li>
+      </ol>
     </section>
     <section class="wrap section" id="questions" aria-labelledby="questions-title">
       <h2 id="questions-title">Frequently asked questions</h2>
