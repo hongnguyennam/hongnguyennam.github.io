@@ -1,3 +1,30 @@
+const siteRoot = new URL('.', document.currentScript.src).href;
+const strings = {
+  en: {
+    screenshot: name => `Screenshot of ${name} in RTool`,
+    pause: 'Pause slideshow',
+    play: 'Play slideshow',
+  },
+  vi: {
+    screenshot: name => `Ảnh chụp giao diện ${name} trong RTool`,
+    pause: 'Tạm dừng tự chuyển ảnh',
+    play: 'Bật tự chuyển ảnh',
+  },
+}[document.documentElement.lang];
+
+const language = document.querySelector('.language');
+document.addEventListener('pointerdown', event => {
+  if (!language.contains(event.target)) language.open = false;
+});
+language.addEventListener('focusout', event => {
+  if (event.relatedTarget && !language.contains(event.relatedTarget)) language.open = false;
+});
+language.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !language.open) return;
+  language.open = false;
+  language.querySelector('summary').focus();
+});
+
 const viewer = document.querySelector('.viewer');
 const shot = viewer.querySelector('.viewer-shot');
 const title = viewer.querySelector('#viewer-title');
@@ -10,7 +37,7 @@ const openApp = viewer.querySelector('#viewer-open');
 const allTools = Array.from(document.querySelectorAll('.tool-group li a'), link => {
   const app = link.getAttribute('href');
   const id = new URL(app).hostname;
-  return { id, app, name: link.textContent, image: `assets/tools/${id}.jpg`, category: link.closest('.tool-group').querySelector('h3').textContent };
+  return { id, app, name: link.textContent, image: `${siteRoot}assets/tools/${id}.jpg`, category: link.closest('.tool-group').querySelector('h3').textContent };
 });
 let previewTools = [];
 let viewedIndex = 0;
@@ -36,7 +63,7 @@ function showImage(index) {
   viewedIndex = index;
   title.textContent = tool.name;
   categoryLabel.textContent = tool.category;
-  shot.alt = `Ảnh chụp giao diện ${tool.name} trong RTool`;
+  shot.alt = strings.screenshot(tool.name);
   shot.src = tool.image;
   openApp.href = tool.app;
   position.textContent = `${index + 1} / ${previewTools.length}`;
@@ -94,7 +121,7 @@ const cards = slideTools.map((tool, index) => {
   image.height = 1400;
   image.loading = 'lazy';
   image.decoding = 'async';
-  image.alt = `Ảnh chụp giao diện ${tool.name} trong RTool`;
+  image.alt = strings.screenshot(tool.name);
   image.src = tool.image;
   link.append(image);
   card.append(copy, link);
@@ -204,7 +231,7 @@ function step(direction) {
 function syncPlayButton() {
   play.hidden = reducedMotion.matches;
   play.classList.toggle('is-paused', !playing);
-  play.setAttribute('aria-label', playing ? 'Tạm dừng tự chuyển ảnh' : 'Bật tự chuyển ảnh');
+  play.setAttribute('aria-label', playing ? strings.pause : strings.play);
   scheduleAutoplay();
 }
 
